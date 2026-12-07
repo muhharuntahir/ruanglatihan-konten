@@ -23,7 +23,7 @@ body{font-family:'Baloo 2','Noto Color Emoji',sans-serif;color:var(--navy);posit
 .top{width:100%;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:30px;background:#fff;
   border:3px solid var(--navy);border-radius:999px;padding:4px 22px 0 12px}
-.brand .e{font-size:34px}
+.brand .logo{width:76px;height:76px;object-fit:contain;margin:-16px 0 -14px -10px}
 .dots{display:flex;gap:8px;align-items:center}
 .dots i{width:16px;height:16px;border-radius:99px;background:#E5D5B5;border:3px solid var(--navy)}
 .dots i.on{width:44px;background:var(--orange)}
@@ -81,7 +81,7 @@ body{font-family:'Baloo 2','Noto Color Emoji',sans-serif;color:var(--navy);posit
 <div class="ghost" style="font-size:130px;right:50px;bottom:var(--g4)">Zz</div>
 <div id="chips"></div>
 <div class="wrap">
-  <div class="top"><div class="brand"><span class="e">📒</span> Ruang Latihan</div><div class="dots" id="dots"></div></div>
+  <div class="top"><div class="brand"><img class="logo" src="assets/logo.png" alt=""> Ruang Latihan</div><div class="dots" id="dots"></div></div>
   <div class="mid" id="mid"></div>
 </div>
 <script>

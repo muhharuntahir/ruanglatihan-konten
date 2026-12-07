@@ -29,7 +29,7 @@ body{
   padding:var(--pad-top) 70px var(--pad-bot);gap:var(--gap)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:34px;
   background:#fff;border:3px solid var(--navy);border-radius:999px;padding:6px 24px 2px 14px}
-.brand .e{font-size:38px}
+.brand .logo{width:76px;height:76px;object-fit:contain;margin:-16px 0 -14px -10px}
 .flags{display:flex;align-items:center;gap:18px;font-size:64px;margin-bottom:-14px}
 .flags .arrow{font-family:'Lilita One';font-size:64px;color:var(--navy)}
 h1{font-family:'Lilita One';text-align:center;line-height:1;letter-spacing:1px;font-weight:400;display:flex;flex-direction:column;align-items:center}
@@ -74,13 +74,13 @@ h1 .row2 .e{font-size:calc(var(--h1b)*.8)}
   <div class="ghost" style="font-size:120px;left:40px;bottom:var(--g3)">abc</div>
   <div class="ghost" style="font-size:130px;right:60px;bottom:var(--g4)">Zz</div>
 
-  <div class="chip" style="left:-14px;top:var(--c1);transform:rotate(-9deg)"><span class="e">😴</span> Ngantuk</div>
+  <div class="chip" style="left:-14px;top:var(--c1);transform:rotate(-9deg);display:var(--c1show,block)"><span class="e">😴</span> Ngantuk</div>
   <div class="chip" style="right:-18px;top:var(--c2);transform:rotate(8deg)"><span class="e">😩</span> Pegal</div>
   <div class="chip" style="left:-20px;bottom:var(--c3);transform:rotate(7deg);display:var(--cshow)"><span class="e">🤧</span> Masuk angin</div>
   <div class="chip" style="right:-22px;bottom:var(--c4);transform:rotate(-8deg);display:var(--cshow)"><span class="e">🥱</span> Mager</div>
 
   <div class="wrap">
-    <div class="brand"><span class="e">📒</span> Ruang Latihan</div>
+    <div class="brand" style="align-self:flex-start"><img class="logo" src="assets/logo.png" alt=""> Ruang Latihan</div>
     <div class="flags"><span class="e">🇮🇩</span><span class="arrow">→</span><span class="e">🇬🇧</span></div>
     <h1><span class="t l1" data-t="BAHASA INGGRISNYA"><span class="g">BAHASA INGGRISNYA</span></span><span class="row2"><span class="t l2" data-t="APA?">APA?</span><span class="e">🤔</span></span></h1>
     <div class="card">

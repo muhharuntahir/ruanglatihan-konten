@@ -11,7 +11,7 @@ const FORMATS = {
       '--h1a': '84px', '--h1b': '104px', '--q': '58px', '--ogap': '18px', '--opad': '12px 22px',
       '--ofs': '44px', '--wfs': '40px', '--cfs': '46px',
       '--g1': '330px', '--g2': '300px', '--g3': '120px', '--g4': '60px',
-      '--c1': '36px', '--c2': '60px', '--c3': '40px', '--c4': '30px', '--cshow': 'none',
+      '--c1': '36px', '--c2': '60px', '--c3': '40px', '--c4': '30px', '--cshow': 'none', '--c1show': 'none',
     },
   },
   'tiktok-9x16': {
