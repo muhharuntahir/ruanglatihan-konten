@@ -14,7 +14,7 @@ Cek daftar ini sebelum membuat konten baru supaya tidak terulang.
 ## Diposting lewat otomatisasi
 | Tanggal | Format | Topik | Pilar |
 |---|---|---|---|
-| 2026-12-07 | Carousel 8 slide | Stop bilang ini ke anakmu! 6 kalimat yang bikin anak malas belajar | Edukasi parenting |
+| 2026-12-07 | Carousel 8 slide (IG) | Stop bilang ini ke anakmu! 6 kalimat yang bikin anak malas belajar — https://www.instagram.com/p/DgpwaEhGEYW/ | Edukasi parenting |
 
 ## Draf (belum diposting)
 - Gambar kuis: "Kakiku KESEMUTAN" bahasa Inggrisnya apa? (A/B/C)
