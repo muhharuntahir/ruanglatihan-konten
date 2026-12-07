@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lilita+One&display=swap');
+:root{
+  --navy:#16284F; --blue:#2E8BF0; --blue-d:#145DB0;
+  --orange:#FF9A1F; --yellow:#FFC93C; --red:#EF3B4E; --red-d:#B81F33; --red-soft:#FFE9EC;
+  --green:#3DBE5B; --green-d:#23913C; --green-soft:#E6F9E9; --cream:#FFF6E4; --grid:#F1E4C8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:var(--h);overflow:hidden}
+body{font-family:'Baloo 2','Noto Color Emoji',sans-serif;color:var(--navy);position:relative;
+  background:linear-gradient(var(--grid) 2px,transparent 2px) 0 0/60px 60px,
+    linear-gradient(90deg,var(--grid) 2px,transparent 2px) 0 0/60px 60px,var(--cream)}
+.e{font-family:'Noto Color Emoji';font-weight:400;line-height:1}
+.ghost{position:absolute;font-family:'Lilita One';color:#F0DDB9;z-index:0}
+.chip{position:absolute;z-index:1;background:#fff;border:4px solid var(--navy);border-bottom-width:9px;
+  border-radius:22px;padding:6px 22px 2px;font-weight:800;font-size:32px;white-space:nowrap;color:var(--blue-d)}
+.wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;
+  padding:var(--pad-top) 70px var(--pad-bot);gap:var(--gap)}
+.top{width:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:30px;background:#fff;
+  border:3px solid var(--navy);border-radius:999px;padding:4px 22px 0 12px}
+.brand .e{font-size:34px}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:99px;background:#E5D5B5;border:3px solid var(--navy)}
+.dots i.on{width:44px;background:var(--orange)}
+.mid{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap)}
+/* outlined headline */
+.t{position:relative;display:inline-block;z-index:0;font-family:'Lilita One';font-weight:400;line-height:1.02;text-align:center}
+.t::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:var(--navy);
+  -webkit-text-stroke:var(--sw,16px) var(--navy);text-shadow:0 9px 0 var(--navy)}
+.t .g{background:linear-gradient(180deg,#FFD84D 20%,var(--orange) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t.blue{color:var(--blue)} .t.red{color:var(--red)} .t.white{color:#fff}
+/* cover */
+.kicker{background:var(--navy);color:#fff;font-weight:800;font-size:36px;border-radius:999px;padding:8px 30px 2px;transform:rotate(-2deg)}
+.cover-h{display:flex;flex-direction:column;align-items:center;gap:4px}
+.sub{font-weight:800;font-size:var(--subfs);text-align:center;line-height:1.15}
+.sub b{color:var(--red)}
+.pill-red{background:var(--red);color:#fff;border:5px solid var(--navy);border-bottom:12px solid var(--red-d);
+  border-radius:26px;padding:12px 34px 6px;font-weight:800;font-size:var(--pfs);transform:rotate(-2deg);text-align:center;line-height:1.1}
+.swipe{display:flex;align-items:center;gap:14px;font-weight:800;font-size:40px;color:var(--blue-d);
+  background:#fff;border:4px solid var(--navy);border-bottom-width:10px;border-radius:999px;padding:10px 34px 4px}
+.swipe .arr{font-family:'Lilita One';font-size:48px;color:var(--orange);-webkit-text-stroke:3px var(--navy);paint-order:stroke fill}
+/* item slides */
+.num{display:flex;align-items:center;gap:18px}
+.num .badge{width:110px;height:110px;border-radius:30px;background:var(--yellow);border:5px solid var(--navy);border-bottom-width:12px;
+  display:grid;place-items:center;font-family:'Lilita One';font-size:70px;padding-top:8px;transform:rotate(-6deg)}
+.num .ctx{font-weight:800;font-size:var(--ctxfs);line-height:1.1;max-width:720px}
+.num .ctx small{display:block;font-size:.62em;color:#5A6785;font-weight:700}
+.box{width:100%;border:5px solid var(--navy);border-bottom-width:13px;border-radius:32px;padding:20px 30px 18px;position:relative}
+.box .lab{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:34px;border-radius:999px;padding:3px 18px 0;color:#fff;border:3px solid var(--navy)}
+.box .s{font-weight:800;font-size:var(--sfs);line-height:1.12;margin-top:10px}
+.box .m{font-weight:700;font-size:var(--mfs);color:#5A6785;margin-top:4px;line-height:1.2}
+.wrong{background:var(--red-soft)} .wrong .lab{background:var(--red)}
+.wrong .s{color:var(--red-d);text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:rgba(184,31,51,.55)}
+.right{background:var(--green-soft)} .right .lab{background:var(--green)} .right .s{color:#17652A}
+.box .stamp{position:absolute;right:22px;top:50%;transform:translateY(-50%) rotate(8deg);font-size:84px}
+.tip{width:100%;display:flex;gap:16px;align-items:flex-start;background:#fff;border:4px dashed var(--navy);border-radius:28px;padding:16px 26px 12px}
+.tip .e{font-size:50px}
+.tip p{font-weight:700;font-size:var(--tfs);line-height:1.25}
+.tip b{color:var(--blue-d)}
+/* closing */
+.list{width:100%;display:grid;grid-template-columns:1fr;gap:var(--lgap)}
+.list div{background:#fff;border:4px solid var(--navy);border-bottom-width:9px;border-radius:22px;padding:10px 18px 4px;font-weight:800;font-size:var(--lfs);display:flex;gap:12px;align-items:center}
+.list div s{text-decoration-thickness:4px;text-decoration-color:rgba(239,59,78,.7)}
+.list div span.n{flex:none;width:46px;height:46px;border-radius:14px;background:var(--yellow);border:3px solid var(--navy);display:grid;place-items:center;font-family:'Lilita One';font-weight:400;font-size:30px;padding-top:4px}
+.actions{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.act{display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border:4px solid var(--navy);border-bottom-width:10px;border-radius:22px;padding:10px 26px 4px;font-weight:800;font-size:36px}
+.act.y{background:var(--yellow);color:var(--navy)}
+.act .e{font-size:40px}
+.handle{font-weight:800;font-size:40px;color:var(--blue-d)}
+</style>
+</head>
+<body>
+<div class="ghost" style="font-size:150px;left:30px;top:var(--g1)">Aa</div>
+<div class="ghost" style="font-size:130px;right:40px;top:var(--g2)">?</div>
+<div class="ghost" style="font-size:120px;left:40px;bottom:var(--g3)">abc</div>
+<div class="ghost" style="font-size:130px;right:50px;bottom:var(--g4)">Zz</div>
+<div id="chips"></div>
+<div class="wrap">
+  <div class="top"><div class="brand"><span class="e">📒</span> Ruang Latihan</div><div class="dots" id="dots"></div></div>
+  <div class="mid" id="mid"></div>
+</div>
+<script>
+// Content comes from window.CONTENT (injected by render-carousel.js from content/<name>.js).
+const C = window.CONTENT;
+const ITEMS = C.items;
+const TOTAL = ITEMS.length + 2;
+const P = new URLSearchParams(location.search);
+const n = +P.get('slide') || 1;
+for (const [k, v] of Object.entries(Object.assign({}, window.FORMAT_VARS, (C.vars||{})[window.FORMAT_VARS['--h']] || {}))) document.documentElement.style.setProperty(k, v);
+document.getElementById('dots').innerHTML = Array.from({length:TOTAL},(_,i)=>`<i class="${i+1===n?'on':''}"></i>`).join('');
+const mid = document.getElementById('mid');
+const T = (txt, cls='', size) => `<span class="t ${cls}" data-t="${txt.replace(/"/g,'&quot;')}" style="font-size:${size}">${cls===''?`<span class="g">${txt}</span>`:txt}</span>`;
+const E = (s) => s.replace(/(\p{Extended_Pictographic}(️|‍\p{Extended_Pictographic})*)/gu, '<span class="e">$1</span>');
+const CHIP_POS = ['left:-14px;top:var(--c1);transform:rotate(-9deg)','right:-18px;top:var(--c2);transform:rotate(8deg)',
+                  'left:-20px;bottom:var(--c3);transform:rotate(7deg)','right:-22px;bottom:var(--c4);transform:rotate(-8deg)'];
+const chips = (arr) => document.getElementById('chips').innerHTML = arr.map((t,i)=>`<div class="chip" style="${CHIP_POS[i]}">${E(t)}</div>`).join('');
+const L = Object.assign({ situasi:'Situasinya:', wrong:'SALAH', right:'BENAR', quote:true }, C.labels || {});
+const q = (s) => L.quote ? `“${s}”` : s;
+
+if (n === 1) {
+  const cv = C.cover;
+  chips(cv.chips || []);
+  mid.innerHTML = `
+    <div class="kicker">${E(cv.kicker)}</div>
+    <div class="cover-h">${T(cv.title1,'','var(--h1a)')}${T(cv.title2,'blue','var(--h1b)')}</div>
+    <div style="font-size:130px;margin:-6px 0" class="e">${cv.emoji}</div>
+    <div class="sub">${E(cv.sub)}</div>
+    <div class="pill-red">${E(cv.warn)}</div>
+    <div class="swipe">Geser <span class="arr">→→</span></div>`;
+} else if (n < TOTAL) {
+  const it = ITEMS[n-2];
+  mid.innerHTML = `
+    <div class="e" style="font-size:var(--illu)">${it.em}</div>
+    <div class="num" style="width:100%"><div class="badge">${n-1}</div>
+      <div class="ctx"><small>${L.situasi}</small>${E(it.ctx)}</div></div>
+    <div class="box wrong"><span class="lab"><span style="font-family:'Lilita One';font-weight:400">✕</span> ${L.wrong}</span>
+      <div class="s">${q(it.wrong)}</div><div class="m">${E(it.wm)}</div></div>
+    <div class="box right"><span class="lab"><span class="e">✅</span> ${L.right}</span>
+      <div class="s">${q(it.right)}</div><div class="m">${E(it.rm)}</div></div>
+    <div class="tip"><span class="e">💡</span><p>${E(it.tip)}</p></div>
+    <div class="swipe" style="font-size:32px;padding:6px 26px 0;display:var(--swipe-item)">Lanjut <span class="arr" style="font-size:38px">→</span></div>`;
+} else {
+  const cl = C.closing;
+  chips(cl.chips || []);
+  mid.innerHTML = `
+    <div class="cover-h">${T(cl.title1,'','var(--h1c)')}${T(cl.title2,'blue','var(--h1c)')}</div>
+    <div class="e" style="font-size:110px;margin:-4px 0">${cl.emoji}</div>
+    <div class="list">${ITEMS.map((it,i)=>`<div><span class="n">${i+1}</span><s>${it.short || it.wrong}</s></div>`).join('')}</div>
+    <div class="sub" style="font-size:var(--subfs2)">${E(cl.ask)}</div>
+    <div class="actions">${cl.actions.map((a,i)=>`<div class="act ${i===0?'y':''}">${E(a)}</div>`).join('')}</div>
+    <div class="handle">${E(cl.handle || 'Follow @ruanglatihancom 💙')}</div>`;
+}
+</script>
+</body>
+</html>
