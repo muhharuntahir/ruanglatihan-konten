@@ -1,5 +1,5 @@
 """Mix narration + music + synthesized SFX and mux with the rendered video.
-Usage: python3 mix.py <n> <musikNN>  -> out/videoN.mp4"""
+Usage: python3 mix.py <n> [musikNN|none]  (default: no background music)  -> out/videoN.mp4"""
 import json, os, subprocess, sys, wave
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -72,20 +72,24 @@ def main(n, music):
         seg = s[: len(track) - i]
         track[i:i + len(seg)] += seg * ev.get("vol", 1) * 0.55
     write_wav(os.path.join(bd, "sfx.wav"), track[: int(dur * SR)])
-    lufs = {l["id"]: l["lufs"] for l in json.load(open(os.path.join(ROOT, "..", "musik.json")))["lagu"]}[music]
-    gain = -23 - lufs
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
     out = os.path.join(ROOT, "out", f"video{n}.mp4")
-    fc = (f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=2[nar][sc];"
-          f"[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={gain}dB,atrim=duration={dur},afade=t=in:d=0.6,afade=t=out:st={dur-2.5}:d=2.5[mus];"
-          f"[mus][sc]sidechaincompress=threshold=0.02:ratio=5:attack=30:release=450:makeup=1[duck];"
-          f"[3:a]aformat=sample_rates=44100:channel_layouts=stereo[fx];"
-          f"[nar][duck][fx]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(bd, "video.mp4"), "-i", os.path.join(bd, "narration.wav"),
-                    "-i", os.path.join(MUSIC_DIR, music + ".mp3"), "-i", os.path.join(bd, "sfx.wav"),
-                    "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
-                    "-movflags", "+faststart", "-shortest", out], check=True)
+    inputs = ["-i", os.path.join(bd, "video.mp4"), "-i", os.path.join(bd, "narration.wav"), "-i", os.path.join(bd, "sfx.wav")]
+    if music and music != "none":
+        lufs = {l["id"]: l["lufs"] for l in json.load(open(os.path.join(ROOT, "..", "musik.json")))["lagu"]}[music]
+        inputs += ["-i", os.path.join(MUSIC_DIR, music + ".mp3")]
+        fc = (f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=2[nar][sc];"
+              f"[3:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={-23 - lufs}dB,atrim=duration={dur},afade=t=in:d=0.6,afade=t=out:st={dur-2.5}:d=2.5[mus];"
+              f"[mus][sc]sidechaincompress=threshold=0.02:ratio=5:attack=30:release=450:makeup=1[duck];"
+              f"[2:a]aformat=sample_rates=44100:channel_layouts=stereo[fx];"
+              f"[nar][duck][fx]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    else:  # narration + sound effects only (no background music)
+        fc = (f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo[nar];"
+              f"[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.8[fx];"
+              f"[nar][fx]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", fc, "-map", "0:v", "-map", "[a]",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", "-shortest", out], check=True)
     print(out)
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]), sys.argv[2])
+    main(int(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "none")

@@ -1,0 +1,26 @@
+// Hari 10 — 5 permainan 5 menit sebelum tidur
+window.CONTENT = {
+  labels: { situasi: 'Permainan:', strike: false }, vars: { '1350px': { '--sfs': '54px', '--ctxfs': '58px', '--gap': '20px' }, '1920px': { '--sfs': '60px', '--ctxfs': '62px', '--h1c': '88px' } },
+  cover: { kicker: '🌙 Rutinitas malam', title1: '5 PERMAINAN', title2: 'SEBELUM TIDUR', emoji: '🌙',
+    sub: 'Cuma <b>5 menit</b>, tanpa layar,<br>sambil mengasah otak anak 🧠', warn: '⚠️ No. 4 bikin anak lebih tenang!',
+    chips: ['👀 Tebak', '📖 Cerita', '🦁 Hewan', '🎈 Napas'] },
+  items: [
+    { ctx: '"Aku melihat…"', em: '👀', short: '"Aku melihat…"',
+      boxes: [{ cls: 'info', lab: '🎲 Cara main', s: '"Aku melihat benda warna biru…", anak menebak' }, { cls: 'right', lab: '🧠 Melatih', s: 'Pengamatan & kosakata' }],
+      tip: 'Bisa juga pakai huruf depan: <b>"benda yang diawali huruf B"</b>.' },
+    { ctx: 'Cerita berantai', em: '📖', short: 'Cerita berantai',
+      boxes: [{ cls: 'info', lab: '🎲 Cara main', s: 'Bergantian menambah satu kalimat cerita' }, { cls: 'right', lab: '🧠 Melatih', s: 'Imajinasi & menyusun kalimat' }],
+      tip: 'Mulai dengan: <b>"Pada suatu malam, ada kucing yang bisa terbang…"</b>' },
+    { ctx: 'Tebak hewan', em: '🦁', short: 'Tebak hewan',
+      boxes: [{ cls: 'info', lab: '🎲 Cara main', s: 'Pikirkan hewan; anak bertanya "ya/tidak"' }, { cls: 'right', lab: '🧠 Melatih', s: 'Logika & cara bertanya' }],
+      tip: 'Tantang: bisa menebak dalam <b>kurang dari 10 pertanyaan</b>?' },
+    { ctx: 'Tiga hal baik hari ini', em: '🌟', short: 'Tiga hal baik hari ini',
+      boxes: [{ cls: 'info', lab: '🎲 Cara main', s: 'Saling sebut 3 hal baik yang terjadi hari ini' }, { cls: 'right', lab: '🧠 Melatih', s: 'Rasa syukur & mengenali emosi' }],
+      tip: 'Orang tua ikut menjawab juga, supaya anak <b>meniru</b>.' },
+    { ctx: 'Napas balon', em: '🎈', short: 'Napas balon',
+      boxes: [{ cls: 'info', lab: '🎲 Cara main', s: 'Tarik napas 4 hitungan, tiup pelan 4 hitungan' }, { cls: 'right', lab: '🧠 Melatih', s: 'Menenangkan tubuh sebelum tidur' }],
+      tip: 'Bayangkan perut seperti <b>balon</b> yang mengembang dan mengempis.' },
+  ],
+  closing: { title1: 'MANA YANG', title2: 'PALING SERU?', emoji: '😴', ask: 'Tulis <b>nomornya</b> di komentar 👇',
+    actions: ['🔖 Simpan', '📤 Kirim ke pasangan'], handle: 'Follow @ruanglatihancom 💙', chips: ['🌙 Malam', '📵 Tanpa layar'] },
+};

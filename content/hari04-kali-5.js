@@ -1,0 +1,26 @@
+// Hari 4 — Trik kali 5: bagi 2, lalu kali 10
+window.CONTENT = {
+  labels: { situasi: 'Hitung:', strike: false, quote: false }, vars: { '1350px': { '--sfs': '54px', '--ctxfs': '58px', '--gap': '20px' }, '1920px': { '--sfs': '60px', '--ctxfs': '62px', '--h1c': '88px' } },
+  cover: { kicker: '✋ Trik hitung cepat', title1: 'KALI 5', title2: 'DALAM SEKEJAP!', emoji: '⚡',
+    sub: 'Cukup <b>bagi 2</b>, lalu <b>kali 10</b><br>tanpa kalkulator 🧮', warn: '⚠️ Angka ganjil juga bisa (lihat No. 3)!',
+    chips: ['✋ × 5', '➗ 2', '✖️ 10', '🧠 Cepat'] },
+  items: [
+    { ctx: '48 × 5 = ?', em: '🍎', short: '48 × 5 = 240',
+      boxes: [{ cls: 'info', lab: '1️⃣ Bagi 2', s: '48 ÷ 2 = 24' }, { cls: 'right', lab: '2️⃣ Kali 10', s: '24 × 10 = 240 ✅' }],
+      tip: 'Kenapa bisa? Karena <b>× 5 sama dengan × 10 ÷ 2</b>.' },
+    { ctx: '86 × 5 = ?', em: '🍌', short: '86 × 5 = 430',
+      boxes: [{ cls: 'info', lab: '1️⃣ Bagi 2', s: '86 ÷ 2 = 43' }, { cls: 'right', lab: '2️⃣ Kali 10', s: '43 × 10 = 430 ✅' }],
+      tip: 'Kali 10 itu gampang: cukup <b>tambah satu nol</b> di belakang.' },
+    { ctx: '37 × 5 = ? (ganjil)', em: '🍇', short: '37 × 5 = 185',
+      boxes: [{ cls: 'info', lab: '1️⃣ Bagi 2', s: '37 ÷ 2 = 18,5' }, { cls: 'right', lab: '2️⃣ Kali 10', s: '18,5 × 10 = 185 ✅' }],
+      tip: 'Angka ganjil? Hasil bagi ada <b>,5</b>. Saat dikali 10, komanya <b>geser ke kanan</b>.' },
+    { ctx: '124 × 5 = ?', em: '🍊', short: '124 × 5 = 620',
+      boxes: [{ cls: 'info', lab: '1️⃣ Bagi 2', s: '124 ÷ 2 = 62' }, { cls: 'right', lab: '2️⃣ Kali 10', s: '62 × 10 = 620 ✅' }],
+      tip: 'Trik ini tetap jalan untuk angka <b>ratusan</b>.' },
+    { ctx: '250 × 5 = ?', em: '🍓', short: '250 × 5 = 1.250',
+      boxes: [{ cls: 'info', lab: '1️⃣ Bagi 2', s: '250 ÷ 2 = 125' }, { cls: 'right', lab: '2️⃣ Kali 10', s: '125 × 10 = 1.250 ✅' }],
+      tip: 'Latih anak <b>2 soal sehari</b>. Seminggu lagi, dia bisa menjawab tanpa mikir lama.' },
+  ],
+  closing: { title1: 'GILIRANMU!', title2: '68 × 5 = ?', emoji: '✋', ask: 'Tulis jawabanmu di komentar 👇',
+    actions: ['🔖 Simpan', '📤 Tantang anakmu'], handle: 'Follow @ruanglatihancom 💙', chips: ['➗ 2', '✖️ 10'] },
+};

@@ -57,6 +57,8 @@ body{font-family:'Baloo 2','Noto Color Emoji',sans-serif;color:var(--navy);posit
 .wrong{background:var(--red-soft)} .wrong .lab{background:var(--red)}
 .wrong .s{color:var(--red-d);text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:rgba(184,31,51,.55)}
 .right{background:var(--green-soft)} .right .lab{background:var(--green)} .right .s{color:#17652A}
+.info{background:#E8F3FF} .info .lab{background:var(--blue)} .info .s{color:var(--blue-d)}
+.warm{background:#FFF4D6} .warm .lab{background:var(--orange)} .warm .s{color:#9A5300}
 .box .stamp{position:absolute;right:22px;top:50%;transform:translateY(-50%) rotate(8deg);font-size:84px}
 .tip{width:100%;display:flex;gap:16px;align-items:flex-start;background:#fff;border:4px dashed var(--navy);border-radius:28px;padding:16px 26px 12px}
 .tip .e{font-size:50px}
@@ -117,11 +119,10 @@ if (n === 1) {
   mid.innerHTML = `
     <div class="e" style="font-size:var(--illu)">${it.em}</div>
     <div class="num" style="width:100%"><div class="badge">${n-1}</div>
-      <div class="ctx"><small>${L.situasi}</small>${E(it.ctx)}</div></div>
-    <div class="box wrong"><span class="lab"><span style="font-family:'Lilita One';font-weight:400">✕</span> ${L.wrong}</span>
-      <div class="s">${q(it.wrong)}</div><div class="m">${E(it.wm)}</div></div>
-    <div class="box right"><span class="lab"><span class="e">✅</span> ${L.right}</span>
-      <div class="s">${q(it.right)}</div><div class="m">${E(it.rm)}</div></div>
+      <div class="ctx">${L.situasi?`<small>${L.situasi}</small>`:''}${E(it.ctx)}</div></div>
+    ${(it.boxes || [{cls:'wrong',lab:`<span style="font-family:'Lilita One';font-weight:400">✕</span> ${L.wrong}`,s:q(it.wrong),m:it.wm},
+                    {cls:'right',lab:`<span class="e">✅</span> ${L.right}`,s:q(it.right),m:it.rm}])
+      .map(b=>`<div class="box ${b.cls}"><span class="lab">${E(b.lab)}</span><div class="s">${E(b.s)}</div>${b.m?`<div class="m">${E(b.m)}</div>`:''}</div>`).join('')}
     <div class="tip"><span class="e">💡</span><p>${E(it.tip)}</p></div>
     <div class="swipe" style="font-size:32px;padding:6px 26px 0;display:var(--swipe-item)">Lanjut <span class="arr" style="font-size:38px">→</span></div>`;
 } else {
@@ -130,7 +131,7 @@ if (n === 1) {
   mid.innerHTML = `
     <div class="cover-h">${T(cl.title1,'','var(--h1c)')}${T(cl.title2,'blue','var(--h1c)')}</div>
     <div class="e" style="font-size:110px;margin:-4px 0">${cl.emoji}</div>
-    <div class="list">${ITEMS.map((it,i)=>`<div><span class="n">${i+1}</span><s>${it.short || it.wrong}</s></div>`).join('')}</div>
+    <div class="list">${ITEMS.map((it,i)=>`<div><span class="n">${i+1}</span>${L.strike===false?E(it.short):`<s>${it.short || it.wrong}</s>`}</div>`).join('')}</div>
     <div class="sub" style="font-size:var(--subfs2)">${E(cl.ask)}</div>
     <div class="actions">${cl.actions.map((a,i)=>`<div class="act ${i===0?'y':''}">${E(a)}</div>`).join('')}</div>
     <div class="handle">${E(cl.handle || 'Follow @ruanglatihancom 💙')}</div>`;

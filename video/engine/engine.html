@@ -24,12 +24,12 @@ body{font-family:'Baloo 2','Noto Color Emoji',sans-serif;color:var(--navy);backg
 .a{will-change:transform,opacity}
 /* outlined gradient title */
 .ttl{font-family:'Lilita One';text-align:center;line-height:1.02;letter-spacing:1px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.ttl .t{position:relative;display:inline-block;z-index:0}
+.ttl .t{position:relative;display:inline-block;z-index:0;white-space:nowrap}
 .ttl .t::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:var(--navy);-webkit-text-stroke:var(--sw,18px) var(--navy);text-shadow:0 10px 0 var(--navy)}
 .ttl .y .g{background:linear-gradient(180deg,#FFD84D 20%,var(--orange) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ttl .b{color:var(--sky)} .ttl .w{color:#fff} .ttl .r{color:#FF5466} .ttl .gr{color:#4CD36B}
 .kick{background:var(--yellow);border:4px solid var(--navy);border-radius:999px;padding:6px 34px 0;font-weight:800;font-size:48px;transform:rotate(-3deg);white-space:nowrap}
-.card{width:100%;background:#fff;border:5px solid var(--navy);border-bottom-width:14px;border-radius:36px;padding:30px 38px 24px;text-align:center;position:relative}
+.card{width:100%;background:#fff;border:5px solid var(--navy);border-bottom-width:14px;border-radius:36px;padding:40px 38px 24px;text-align:center;position:relative}
 .card .tag{position:absolute;top:-30px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--yellow);border:4px solid var(--navy);border-radius:999px;padding:4px 28px 0;font-weight:800;font-size:36px;white-space:nowrap}
 .card .q{font-weight:800;font-size:70px;line-height:1.12}
 .card .q b{color:var(--red)} .card .q i{font-style:normal;color:var(--blue-d)}
@@ -70,7 +70,7 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease={out:x=>1-Math.pow(1-x,3),inOut:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
  back:x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},
  elastic:x=>x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1};
-const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const EMO=/(\p{Extended_Pictographic}(️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*|[\u{1F1E6}-\u{1F1FF}]{2})/gu;
 const E=s=>String(s).replace(EMO,m=>`<span class="e">${m}</span>`);
 function h(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstElementChild}
@@ -94,6 +94,9 @@ function at(phrase,nth=1,end=false){
   throw new Error('phrase not found: '+phrase+' #'+nth);
 }
 const atEnd=(p,n=1)=>at(p,n,true);
+function atAfter(p,tmin){for(let k=1;k<60;k++){const t=at(p,k);if(t>=tmin-.01)return t}}
+const pillH=(cls,txt,fs)=>`<div class="pill ${cls}"${fs?` style="font-size:${fs}px"`:''}>${E(txt)}</div>`;
+function steps(s,arr,t1,kind){arr.forEach(([t,html,k,rot])=>show(add(s,html),t,t1,k||kind||'pop',{rot:rot||0}))}
 const SFX=[]; // {t,type,vol}
 const ANIMS=[];
 const sfx=(t,type,vol=1)=>SFX.push({t:+t.toFixed(3),type,vol});
@@ -172,6 +175,41 @@ function capRender(t){
   CAP.querySelectorAll('.wd').forEach(el=>{const w=WORDS[+el.dataset.i];const on=t>=w.s-.04&&t<w.e+.1;el.classList.toggle('on',on);
     el.style.transform=on?'scale(1.08) translateY(-4px)':''});
 }
+
+// ---------- reusable scene builders ----------
+const COLORS=['var(--blue)','var(--orange)','var(--green)','var(--red)','#8E5BE8','var(--sky)','#E8579B'];
+function hook(t1,{kick,lines,emoji,pill,pillAt}){
+  const s=scene(0,t1);
+  if(kick) show(add(s,`<div class="kick">${E(kick)}</div>`),-1,t1,'fade',{sound:false});
+  show(add(s,TT(lines)),-1,t1,'fade',{sound:false});
+  if(emoji) show(add(s,`<div class="big e" style="font-size:180px">${emoji}</div>`),-1,t1,'fade',{sound:false,bob:10});
+  if(pill) show(add(s,`<div class="pill red">${E(pill)}</div>`),pillAt??-1,t1,pillAt?'stamp':'fade',{rot:-2,sound:pillAt?undefined:false});
+  return s;
+}
+function header(s,no,label,t0,t1,color){
+  let lines=[label];
+  if(label.length>13){const sp=[...label.matchAll(/ /g)].map(m=>m.index);const mid=sp.sort((a,b)=>Math.abs(a-label.length/2)-Math.abs(b-label.length/2))[0];if(mid)lines=[label.slice(0,mid),label.slice(mid+1)]}
+  const room=no!=null?740:940;const ml=Math.max(...lines.map(l=>l.length));const fs=Math.min(110,room/(0.6*ml));
+  show(add(s,`<div class="row" style="flex-wrap:nowrap" data-max="${room}">${no!=null?`<div class="num" style="background:${color||COLORS[(no-1)%COLORS.length]}">${no}</div>`:''}${TT(lines.map(l=>[l,'y',fs]))}</div>`),t0,t1,'slideL');
+}
+function cta(t0,{lines,chips=[],comment,commentAt,sub,followAt,emoji}){
+  const t1=DUR+1;const s=scene(t0,t1);
+  if(emoji) show(add(s,`<div class="big e" style="font-size:150px">${emoji}</div>`),t0,t1,'zoom',{bob:8});
+  show(add(s,TT(lines)),t0,t1,'pop');
+  if(chips.length){const r=add(s,`<div class="row"></div>`);
+    chips.forEach((x,i)=>show(add(r,`<div class="pill ${['red','yellow','blue','green'][i%4]}" style="font-size:50px">${E(x)}</div>`),t0+.4+i*.18,t1,'pop',{rot:[-4,3,-2,4][i%4]}));}
+  if(comment) show(add(s,`<div class="card" style="padding:22px"><div class="q" style="font-size:50px">${E(comment)}${sub?`<br><span style="font-size:40px;color:var(--muted)">${E(sub)}</span>`:''}</div></div>`),commentAt??(t0+1),t1,'up');
+  show(add(s,`<div class="pill blue" style="font-size:52px;display:flex;align-items:center;gap:14px"><img src="logo.png" style="width:60px;height:60px;background:#fff;border-radius:14px;padding:4px"> Follow Ruang Latihan</div>`),followAt,t1,'stamp',{sound:'sparkle',rot:-2});
+  return s;
+}
+// list scene: items appear one by one at given times: [{t,text,emoji}]
+function listCard(s,items,t1,opt={}){
+  const c=add(s,`<div class="card" style="text-align:left;padding:26px 34px 20px">${opt.tag?`<div class="tag">${E(opt.tag)}</div>`:''}</div>`);
+  show(c,items[0].t-.3,t1,'pop',{sound:false});
+  items.forEach((it,i)=>{const r=add(c,`<div style="display:flex;align-items:center;gap:20px;font-weight:800;font-size:${opt.fs||52}px;line-height:1.15;padding:8px 0;${i?'border-top:3px dashed #D5DCEA':''}">
+     <span class="e" style="font-size:${(opt.fs||52)*1.2}px">${it.emoji||'✅'}</span><span>${E(it.text)}</span></div>`);show(r,it.t,t1,'slideR')});
+  return c;
+}
 // ---------- main render ----------
 const BG=document.getElementById('bg'),PROG=document.querySelector('#prog div');
 window.render=t=>{
@@ -184,6 +222,14 @@ window.SFX=SFX;
 </script>
 <script src="scene.js"></script>
 <script>
-window.__ready=document.fonts.ready.then(()=>{render(0);return true});
+window.__ready=document.fonts.ready.then(()=>{
+  // shrink any title line or pill wider than the frame
+  document.querySelectorAll('.sc').forEach(sc=>sc.style.display='flex');
+  document.querySelectorAll('.ttl .t, .pill, .kick, .card .q').forEach(el=>{
+    let fs=parseFloat(getComputedStyle(el).fontSize),guard=0;
+    const isQ=el.classList.contains('q');const max=isQ?el.clientWidth+2:(el.closest('.row')?el.closest('.row').dataset.max||940:940);
+    while(el.scrollWidth>max&&guard++<40){fs*=0.96;el.style.fontSize=fs+'px'}
+  });
+  render(0);return true});
 </script>
 </body></html>
