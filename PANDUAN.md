@@ -60,7 +60,7 @@ Untuk 10 hari berikutnya: minta Claude membuat **"naskah batch 02"**, lalu ulang
 
 ---
 
-## 4. Sambungkan Facebook Page (disarankan)
+## 4. Sambungkan Facebook Page ✅ (sudah tersambung 8 Des 2026)
 
 Tujuannya supaya video dan carousel juga tayang di Facebook Page Ruang Latihan, dan supaya Claude punya **token permanen** yang tidak kedaluwarsa.
 

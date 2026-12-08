@@ -1,34 +1,59 @@
-"""Publish one scheduled post from a posts/<date>-hariNN folder to Instagram.
+"""Publish one scheduled post from a posts/<date>-hariNN folder to Instagram AND the Facebook Page.
 Usage: python3 template/post_scheduled.py posts/2026-12-09-hari02 reel|carousel
-Skips (exit 0) when a recent post already starts with the same caption line, so a
-repeated run never double-posts. The token is added by the session's network proxy."""
-import json, os, subprocess, sys, urllib.parse, urllib.request
+Each platform is skipped when a recent post there already starts with the same caption line,
+so a repeated run never double-posts. Tokens are added by the session's network proxy."""
+import json, os, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 import publish_ig as ig
+import publish_fb as fb
 
 RAW = "https://raw.githubusercontent.com/muhharuntahir/ruanglatihan-konten/main/"
 
-def already_posted(first_line):
-    data = ig.call("GET", f"{ig.IG_USER}/media", fields="caption,permalink,timestamp", limit="15")
-    for m in data.get("data", []):
-        if (m.get("caption") or "").strip().split("\n")[0].strip() == first_line:
+def ig_posted(first):
+    for m in ig.call("GET", f"{ig.IG_USER}/media", fields="caption,permalink", limit="15").get("data", []):
+        if (m.get("caption") or "").strip().split("\n")[0].strip() == first:
             return m
-    return None
+
+def fb_posted(first):
+    tok = fb.page_token()
+    for edge, field in (("posts", "message"), ("videos", "description")):
+        for m in fb.call("GET", f"{fb.PAGE}/{edge}", fields=f"{field},permalink_url", limit="15", access_token=tok).get("data", []):
+            if (m.get(field) or "").strip().split("\n")[0].strip() == first:
+                return m
+
+def run(name, fn):
+    try:
+        fn(); return True
+    except SystemExit as e:
+        if e.code not in (None, 0):
+            print(f"{name} GAGAL: {e.code}"); return False
+        return True
 
 def main(folder, kind):
     folder = folder.rstrip("/")
     cap_file = os.path.join(folder, "caption-video.txt" if kind == "reel" else "caption-carousel.txt")
     caption = open(cap_file, encoding="utf-8").read().strip()
-    hit = already_posted(caption.split("\n")[0].strip())
-    if hit:
-        print(json.dumps({"skipped": "already posted", **hit})); return
+    first = caption.split("\n")[0].strip()
     base = RAW + urllib.parse.quote(folder) + "/"
-    if kind == "reel":
-        sys.argv = ["publish_ig.py", "--reel", cap_file, base + "reel.mp4", base + "cover.jpg"]
-    else:
-        imgs = sorted(f for f in os.listdir(os.path.join(folder, "ig-4x5")) if f.endswith(".jpg"))
-        sys.argv = ["publish_ig.py", cap_file] + [base + "ig-4x5/" + f for f in imgs]
-    ig.main()
+    imgs = [base + "ig-4x5/" + f for f in sorted(os.listdir(os.path.join(folder, "ig-4x5"))) if f.endswith(".jpg")]
+
+    def do_ig():
+        hit = ig_posted(first)
+        if hit:
+            print("Instagram: sudah tayang, dilewati", hit.get("permalink")); return
+        sys.argv = ["publish_ig.py", "--reel", cap_file, base + "reel.mp4", base + "cover.jpg"] if kind == "reel" else ["publish_ig.py", cap_file] + imgs
+        print("Instagram:", end=" ", flush=True); ig.main()
+
+    def do_fb():
+        hit = fb_posted(first)
+        if hit:
+            print("Facebook: sudah tayang, dilewati", hit.get("permalink_url")); return
+        print("Facebook:", end=" ", flush=True)
+        fcap = caption.replace("ruanglatihan.com (link di bio)", "👉 https://ruanglatihan.com")
+        fb.video(fcap, base + "reel.mp4") if kind == "reel" else fb.photos(fcap, imgs)
+
+    ok = [run("Instagram", do_ig), run("Facebook", do_fb)]
+    sys.exit(0 if all(ok) else 1)
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2])
