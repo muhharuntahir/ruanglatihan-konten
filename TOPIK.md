@@ -29,11 +29,13 @@ Cek daftar ini sebelum membuat konten baru supaya tidak terulang.
 | Tanggal | Format | Topik | Pilar |
 |---|---|---|---|
 | 2026-12-07 | Carousel 8 slide (IG) | Stop bilang ini ke anakmu! 6 kalimat yang bikin anak malas belajar — https://www.instagram.com/p/DgpwaEhGEYW/ | Edukasi parenting |
+| 2026-12-08 | Reels 84 dtk (IG, versi dengan musik) | 3 soal yang bikin kebanyakan orang salah — https://www.instagram.com/reel/DgrKdX8pnbl/ | Tantangan & kuis |
 
 ## Ide dari sesi sebelumnya (hindari, sebagian mungkin sudah dibuat)
 Perkalian 9 pakai jari, soal SD yang bikin orang tua salah, jangan tanya "tadi belajar apa?", temukan emoji yang beda, 5 hal AI untuk anak, untung/rugi jual-beli kambing, satu bunyi beda arti, kamu vs anakmu, 0,999… = 1, 15 menit tiap hari vs 2 jam seminggu, serigala-kambing-sayur, kamus bahasa gaul anak, nama dalam bahasa komputer, sulap angka 37, kalimat yang bikin anak takut salah, idiom Inggris, kata Inggris yang hurufnya "bohong", deret 2-6-12-20-30, jumlah 1 sampai 100, satu aplikasi balita–SMA, undangan nikah palsu di WhatsApp, tebak kata dari emoji, kompor-wajan-ulekan dalam bahasa Inggris, 2 pintu 2 penjaga, 6 ÷ 2(1+2), anak paham atau hafal, spelling challenge, algoritma pakai mi instan, hitung segitiga, 35 × 35, anak kanguru, hitung pakai jari, semakin diambil semakin besar, trik persen, 3 perintah AI, ibu kota Turki, korek api 3+3=8, habis dibagi 3, struk & kembalian di luar negeri, coding tanpa komputer, tantangan 7 hari, tebak hewan 3 petunjuk, pangkat nol, pujian yang bikin anak berani, siapa juara di rumah, cara tertawa di berbagai negara, 3 saklar 1 lampu, FAQ Rp99.000, ujian akhir bulan.
 
-## Batch 01: direncanakan (naskah: naskah/narasi-batch-01.md)
+## Batch 01: terjadwal (naskah: naskah/narasi-batch-01.md, file: posts/2026-12-08-hari01 … posts/2026-12-17-hari10)
+Reels pagi 09.00–11.00 WIB (jam acak), carousel malam 18.30–20.30 WIB (jam acak), lewat jadwal otomatis Claude. Video tanpa musik latar (permintaan pemilik).
 Video: 3 soal yang bikin kebanyakan orang salah (raket-kok, 5 mesin, eceng gondok) · Kata bahasa Belanda sehari-hari · 5 kebiasaan anak yang tanda cerdas · Kali 11 dalam 2 detik · Merek yang sering salah diucapkan · Tes fokus efek Stroop · Kenapa anak cepat hafal lagu · 3 teka-teki jawabannya di depan mata · Password anak 123456 · Tes ingatan 10 benda (teknik cerita)
 Carousel: benda kamar mandi dalam bahasa Inggris · screen time sesuai umur · lanjutkan peribahasa · trik kali 5 · mainan motorik halus · jam dalam bahasa Inggris · tes pola gambar · menabung 3 toples · then/than lose/loose quite/quiet · permainan 5 menit sebelum tidur
 
