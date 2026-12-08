@@ -37,12 +37,18 @@ def main(folder, kind):
     base = RAW + urllib.parse.quote(folder) + "/"
     imgs = [base + "ig-4x5/" + f for f in sorted(os.listdir(os.path.join(folder, "ig-4x5"))) if f.endswith(".jpg")]
 
+    story_url = base + ("story-reel.jpg" if kind == "reel" else "story-carousel.jpg")
+    has_story = os.path.exists(os.path.join(folder, os.path.basename(story_url)))
+
+    # A Story goes up only right after its feed post, so a re-run never repeats it.
     def do_ig():
         hit = ig_posted(first)
         if hit:
             print("Instagram: sudah tayang, dilewati", hit.get("permalink")); return
         sys.argv = ["publish_ig.py", "--reel", cap_file, base + "reel.mp4", base + "cover.jpg"] if kind == "reel" else ["publish_ig.py", cap_file] + imgs
         print("Instagram:", end=" ", flush=True); ig.main()
+        if has_story:
+            print("Instagram Story:", end=" ", flush=True); ig.story(story_url)
 
     def do_fb():
         hit = fb_posted(first)
@@ -51,6 +57,8 @@ def main(folder, kind):
         print("Facebook:", end=" ", flush=True)
         fcap = caption.replace("ruanglatihan.com (link di bio)", "👉 https://ruanglatihan.com")
         fb.video(fcap, base + "reel.mp4") if kind == "reel" else fb.photos(fcap, imgs)
+        if has_story:
+            print("Facebook Story:", end=" ", flush=True); fb.story(story_url)
 
     ok = [run("Instagram", do_ig), run("Facebook", do_fb)]
     sys.exit(0 if all(ok) else 1)

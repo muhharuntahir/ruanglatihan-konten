@@ -2,7 +2,8 @@
 The proxy adds the system-user token; this script asks Graph for the Page token at run time
 and never prints it. Usage:
   python3 publish_fb.py --video <caption.txt> <video_url>
-  python3 publish_fb.py --photos <caption.txt> <image_url> [<image_url> ...]"""
+  python3 publish_fb.py --photos <caption.txt> <image_url> [<image_url> ...]
+  python3 publish_fb.py --story <image_url>"""
 import json, sys, time, urllib.error, urllib.parse, urllib.request
 
 PAGE = "363080790477195"  # Facebook Page: Ruang Latihan
@@ -42,6 +43,15 @@ def photos(caption, urls):
     info = call("GET", post, fields="permalink_url", access_token=tok)
     print(json.dumps({"post_id": post, "permalink": info.get("permalink_url")}))
 
+def story(image_url):
+    """Publish an image Story on the Page."""
+    tok = page_token()
+    pid = call("POST", f"{PAGE}/photos", url=image_url, published="false", access_token=tok)["id"]
+    res = call("POST", f"{PAGE}/photo_stories", photo_id=pid, access_token=tok)
+    print(json.dumps({"story": res}))
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--story":
+        story(sys.argv[2]); sys.exit()
     mode, cap = sys.argv[1], open(sys.argv[2], encoding="utf-8").read().strip()
     video(cap, sys.argv[3]) if mode == "--video" else photos(cap, sys.argv[3:])

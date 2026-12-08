@@ -5,6 +5,7 @@ graph.facebook.com. Usage:
 
   python3 publish_ig.py <caption.txt> <image_url> [<image_url> ...]
   python3 publish_ig.py --reel <caption.txt> <video_url> [<cover_url>]
+  python3 publish_ig.py --story <image_url>
 
 One URL posts a single image; 2-10 URLs post a carousel. Images must be public JPEG URLs.
 --reel posts an MP4 (H.264/AAC, 9:16) as a Reel that is also shared to the feed.
@@ -62,9 +63,19 @@ def reel():
     print(json.dumps({"media_id": media_id, **info}))
 
 
+def story(image_url):
+    """Publish an image Story (9:16 JPEG at a public URL)."""
+    container = call("POST", f"{IG_USER}/media", media_type="STORIES", image_url=image_url)["id"]
+    wait_ready(container)
+    media_id = call("POST", f"{IG_USER}/media_publish", creation_id=container)["id"]
+    print(json.dumps({"story_media_id": media_id}))
+
+
 def main():
     if sys.argv[1] == "--reel":
         return reel()
+    if sys.argv[1] == "--story":
+        return story(sys.argv[2])
     caption = open(sys.argv[1], encoding="utf-8").read().strip()
     urls = sys.argv[2:]
     if len(urls) == 1:
