@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import publish_ig as ig
 import publish_fb as fb
 
+STORIES = False  # set True to auto-post an image Story after each feed post
 RAW = "https://raw.githubusercontent.com/muhharuntahir/ruanglatihan-konten/main/"
 
 def ig_posted(first):
@@ -38,7 +39,8 @@ def main(folder, kind):
     imgs = [base + "ig-4x5/" + f for f in sorted(os.listdir(os.path.join(folder, "ig-4x5"))) if f.endswith(".jpg")]
 
     story_url = base + ("story-reel.jpg" if kind == "reel" else "story-carousel.jpg")
-    has_story = os.path.exists(os.path.join(folder, os.path.basename(story_url)))
+    # Stories are off: the owner shares each post to their Story by hand (a reshare links to the post; the API cannot).
+    has_story = STORIES and os.path.exists(os.path.join(folder, os.path.basename(story_url)))
 
     # A Story goes up only right after its feed post, so a re-run never repeats it.
     def do_ig():
