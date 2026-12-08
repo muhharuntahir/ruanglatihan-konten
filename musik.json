@@ -1,11 +1,167 @@
 {
-  "catatan": "Perpustakaan musik latar Ruang Latihan. File audio: musik/musikNN.mp3 (MP3 192 kbps, dari file asli 320 kbps kiriman pemilik). Sumber: YouTube Audio Library (tanpa atribusi). Jangan unggah file audio ke repo publik.",
+  "catatan": "Perpustakaan musik latar Ruang Latihan. File audio: musik/musikNN.mp3 (MP3 192 kbps (musik07 & musik09: 176 kbps agar ≤4 MB), dari file asli 320 kbps kiriman pemilik). Sumber: YouTube Audio Library (tanpa atribusi). Jangan unggah file audio ke repo publik.",
   "lagu": [
-    {"id": "musik01", "judul": "Youthful Thinking", "artis": "Baby Shark", "durasi": 148.4, "lufs": -11.0, "tempo": 129, "suasana": "Ceria & energik", "cocok": "Kuis, tantangan, trik hitung cepat"},
-    {"id": "musik02", "judul": "Hush Little Baby", "artis": "Relaxing Guru", "durasi": 152.9, "lufs": -14.8, "tempo": 112, "suasana": "Lembut & tenang", "cocok": "Parenting yang menyentuh, cerita ibu, tips sebelum tidur"},
-    {"id": "musik03", "judul": "Above and Beyond", "artis": "Silent Partner", "durasi": 134.3, "lufs": -8.9, "tempo": 83, "suasana": "Semangat & megah (paling keras)", "cocok": "Hook kuat, tes fokus, teknologi, motivasi"},
-    {"id": "musik04", "judul": "Walking The Dog", "artis": "Jeremy Korpas", "durasi": 98.2, "lufs": -13.1, "tempo": 99, "suasana": "Santai & jenaka", "cocok": "Fakta unik, bahasa, tes ingatan"},
-    {"id": "musik05", "judul": "Happy", "artis": "Baby Sleep Music", "durasi": 141.2, "lufs": -14.5, "tempo": 108, "suasana": "Lembut & ceria", "cocok": "Tips parenting, edukasi anak usia dini"}
+    {
+      "id": "musik01",
+      "judul": "Youthful Thinking",
+      "artis": "Baby Shark",
+      "durasi": 148.4,
+      "lufs": -11.0,
+      "tempo": 129,
+      "suasana": "Ceria & energik",
+      "cocok": "Kuis, tantangan, trik hitung cepat"
+    },
+    {
+      "id": "musik02",
+      "judul": "Hush Little Baby",
+      "artis": "Relaxing Guru",
+      "durasi": 152.9,
+      "lufs": -14.8,
+      "tempo": 112,
+      "suasana": "Lembut & tenang",
+      "cocok": "Parenting yang menyentuh, cerita ibu, tips sebelum tidur"
+    },
+    {
+      "id": "musik03",
+      "judul": "Above and Beyond",
+      "artis": "Silent Partner",
+      "durasi": 134.3,
+      "lufs": -8.9,
+      "tempo": 83,
+      "suasana": "Semangat & megah (paling keras)",
+      "cocok": "Hook kuat, tes fokus, teknologi, motivasi"
+    },
+    {
+      "id": "musik04",
+      "judul": "Walking The Dog",
+      "artis": "Jeremy Korpas",
+      "durasi": 98.2,
+      "lufs": -13.1,
+      "tempo": 99,
+      "suasana": "Santai & jenaka",
+      "cocok": "Fakta unik, bahasa, tes ingatan"
+    },
+    {
+      "id": "musik05",
+      "judul": "Happy",
+      "artis": "Baby Sleep Music",
+      "durasi": 141.2,
+      "lufs": -14.5,
+      "tempo": 108,
+      "suasana": "Lembut & ceria",
+      "cocok": "Tips parenting, edukasi anak usia dini"
+    },
+    {
+      "id": "musik06",
+      "judul": "At the Ballgame (Play Song)",
+      "artis": "Baby Music",
+      "durasi": 160.2,
+      "lufs": -13.4,
+      "tempo": 112,
+      "suasana": "Ceria & sporty",
+      "cocok": "Kuis, tantangan, kamu vs anakmu"
+    },
+    {
+      "id": "musik07",
+      "judul": "How it Began",
+      "artis": "Silent Partner",
+      "durasi": 182.4,
+      "lufs": -13.1,
+      "tempo": 129,
+      "suasana": "Hangat & inspiratif",
+      "cocok": "Cerita, testimoni ibu, pembuka yang menyentuh"
+    },
+    {
+      "id": "musik08",
+      "judul": "Sour Tennessee Red",
+      "artis": "John Deley and the 41 Players",
+      "durasi": 131.4,
+      "lufs": -12.3,
+      "tempo": 185,
+      "suasana": "Jenaka & cepat (nuansa country)",
+      "cocok": "Teka-teki, fakta lucu, konten receh"
+    },
+    {
+      "id": "musik09",
+      "judul": "Ouagadougou Shuffle",
+      "artis": "The Mini Vandals ft. Mamadou Koita & Lasso",
+      "durasi": 176.8,
+      "lufs": -14.0,
+      "tempo": 92,
+      "suasana": "Groovy & riang (nuansa Afrika)",
+      "cocok": "Bahasa & budaya, fakta unik dunia"
+    },
+    {
+      "id": "musik10",
+      "judul": "Turtle Music Dance Dance",
+      "artis": "Deep Sleep",
+      "durasi": 124.9,
+      "lufs": -16.0,
+      "tempo": 161,
+      "suasana": "Lucu & lembut",
+      "cocok": "Balita, calistung, anak usia dini"
+    },
+    {
+      "id": "musik11",
+      "judul": "Splashing Around",
+      "artis": "Baby Sleep Music",
+      "durasi": 155.5,
+      "lufs": -12.5,
+      "tempo": 136,
+      "suasana": "Ceria & ringan",
+      "cocok": "Kegiatan di rumah, tes ingatan, tips cepat"
+    },
+    {
+      "id": "musik12",
+      "judul": "Robot Music (Jump to Bed)",
+      "artis": "Baby's Nursery Music",
+      "durasi": 138.2,
+      "lufs": -16.6,
+      "tempo": 96,
+      "suasana": "Robotik & lucu",
+      "cocok": "Coding, AI, teknologi untuk anak"
+    },
+    {
+      "id": "musik13",
+      "judul": "Springtime in a New Year (Jump to Bed)",
+      "artis": "Baby's Nursery Music",
+      "durasi": 111.2,
+      "lufs": -10.5,
+      "tempo": 123,
+      "suasana": "Riang & segar",
+      "cocok": "Tantangan baru, awal minggu, promo"
+    },
+    {
+      "id": "musik14",
+      "judul": "After School Jamboree",
+      "artis": "David Scott",
+      "durasi": 142.9,
+      "lufs": -15.8,
+      "tempo": 103,
+      "suasana": "Riang sepulang sekolah",
+      "cocok": "PR, belajar setelah sekolah, rutinitas anak"
+    },
+    {
+      "id": "musik15",
+      "judul": "London Bridge",
+      "artis": "David Scott",
+      "durasi": 134.0,
+      "lufs": -14.6,
+      "tempo": 129,
+      "suasana": "Lagu anak klasik",
+      "cocok": "Bahasa Inggris anak, lagu & hafalan"
+    }
   ],
-  "saran_batch_01": {"narasi1": "musik01", "narasi2": "musik04", "narasi3": "musik05", "narasi4": "musik01", "narasi5": "musik04", "narasi6": "musik03", "narasi7": "musik05", "narasi8": "musik01", "narasi9": "musik03", "narasi10": "musik04"}
+  "saran_batch_01": {
+    "narasi1": "musik01",
+    "narasi2": "musik09",
+    "narasi3": "musik05",
+    "narasi4": "musik06",
+    "narasi5": "musik04",
+    "narasi6": "musik03",
+    "narasi7": "musik15",
+    "narasi8": "musik08",
+    "narasi9": "musik12",
+    "narasi10": "musik11"
+  }
 }
