@@ -6,6 +6,7 @@ Aset konten harian untuk Instagram, TikTok, Facebook, dan YouTube @ruanglatihanc
 - `content/` – isi tiap carousel/gambar (satu file per topik).
 - `posts/<tanggal>-<topik>/` – gambar final (JPEG) dan caption yang diposting.
 - `TOPIK.md` – daftar topik yang sudah dipakai, supaya tidak terulang.
+- `MUSIK.md` / `musik.json` – daftar musik latar (file audionya di artifact private, bukan di repo).
 
 Render carousel:
 

@@ -1,0 +1,11 @@
+{
+  "catatan": "Perpustakaan musik latar Ruang Latihan. File audio: musik/musikNN.mp3 (MP3 192 kbps, dari file asli 320 kbps kiriman pemilik). Sumber: YouTube Audio Library (tanpa atribusi). Jangan unggah file audio ke repo publik.",
+  "lagu": [
+    {"id": "musik01", "judul": "Youthful Thinking", "artis": "Baby Shark", "durasi": 148.4, "lufs": -11.0, "tempo": 129, "suasana": "Ceria & energik", "cocok": "Kuis, tantangan, trik hitung cepat"},
+    {"id": "musik02", "judul": "Hush Little Baby", "artis": "Relaxing Guru", "durasi": 152.9, "lufs": -14.8, "tempo": 112, "suasana": "Lembut & tenang", "cocok": "Parenting yang menyentuh, cerita ibu, tips sebelum tidur"},
+    {"id": "musik03", "judul": "Above and Beyond", "artis": "Silent Partner", "durasi": 134.3, "lufs": -8.9, "tempo": 83, "suasana": "Semangat & megah (paling keras)", "cocok": "Hook kuat, tes fokus, teknologi, motivasi"},
+    {"id": "musik04", "judul": "Walking The Dog", "artis": "Jeremy Korpas", "durasi": 98.2, "lufs": -13.1, "tempo": 99, "suasana": "Santai & jenaka", "cocok": "Fakta unik, bahasa, tes ingatan"},
+    {"id": "musik05", "judul": "Happy", "artis": "Baby Sleep Music", "durasi": 141.2, "lufs": -14.5, "tempo": 108, "suasana": "Lembut & ceria", "cocok": "Tips parenting, edukasi anak usia dini"}
+  ],
+  "saran_batch_01": {"narasi1": "musik01", "narasi2": "musik04", "narasi3": "musik05", "narasi4": "musik01", "narasi5": "musik04", "narasi6": "musik03", "narasi7": "musik05", "narasi8": "musik01", "narasi9": "musik03", "narasi10": "musik04"}
+}
