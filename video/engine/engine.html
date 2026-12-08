@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--navy:#16284F;--blue:#1F7AE0;--blue-d:#145DB0;--sky:#2E8BF0;--orange:#FF9A1F;--yellow:#FFC93C;
+--red:#EF3B4E;--red-d:#B81F33;--green:#3DBE5B;--green-d:#2A9444;--cream:#FFF6E4;--grid:#F1E4C8;--muted:#5A6785}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Baloo 2','Noto Color Emoji',sans-serif;color:var(--navy);background:var(--cream);position:relative}
+#bg{position:absolute;inset:-120px;background:
+ linear-gradient(var(--grid) 2px,transparent 2px) 0 0/60px 60px,
+ linear-gradient(90deg,var(--grid) 2px,transparent 2px) 0 0/60px 60px,var(--cream)}
+.e{font-family:'Noto Color Emoji';font-weight:400;line-height:1;display:inline-block}
+.ghost{position:absolute;font-family:'Lilita One';color:#F0DDB9;opacity:.6}
+.chip{position:absolute;background:#fff;border:4px solid var(--navy);border-bottom-width:9px;border-radius:22px;
+ padding:6px 22px 2px;font-weight:800;font-size:34px;white-space:nowrap;color:var(--blue-d)}
+#brand{position:absolute;left:56px;top:150px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:34px;
+ background:#fff;border:3px solid var(--navy);border-radius:999px;padding:6px 24px 2px 14px;z-index:50}
+#brand img{width:50px;height:50px;object-fit:contain;margin:2px 0 4px}
+#prog{position:absolute;right:56px;top:166px;width:300px;height:22px;border:3px solid var(--navy);border-radius:99px;background:#fff;overflow:hidden;z-index:50}
+#prog div{height:100%;background:linear-gradient(90deg,var(--orange),var(--yellow));border-right:3px solid var(--navy)}
+#stage{position:absolute;left:0;top:250px;width:1080px;height:990px;z-index:10}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:0 60px}
+.a{will-change:transform,opacity}
+/* outlined gradient title */
+.ttl{font-family:'Lilita One';text-align:center;line-height:1.02;letter-spacing:1px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ttl .t{position:relative;display:inline-block;z-index:0}
+.ttl .t::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:var(--navy);-webkit-text-stroke:var(--sw,18px) var(--navy);text-shadow:0 10px 0 var(--navy)}
+.ttl .y .g{background:linear-gradient(180deg,#FFD84D 20%,var(--orange) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl .b{color:var(--sky)} .ttl .w{color:#fff} .ttl .r{color:#FF5466} .ttl .gr{color:#4CD36B}
+.kick{background:var(--yellow);border:4px solid var(--navy);border-radius:999px;padding:6px 34px 0;font-weight:800;font-size:48px;transform:rotate(-3deg);white-space:nowrap}
+.card{width:100%;background:#fff;border:5px solid var(--navy);border-bottom-width:14px;border-radius:36px;padding:30px 38px 24px;text-align:center;position:relative}
+.card .tag{position:absolute;top:-30px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--yellow);border:4px solid var(--navy);border-radius:999px;padding:4px 28px 0;font-weight:800;font-size:36px;white-space:nowrap}
+.card .q{font-weight:800;font-size:70px;line-height:1.12}
+.card .q b{color:var(--red)} .card .q i{font-style:normal;color:var(--blue-d)}
+.card .sub{font-weight:700;font-size:44px;color:var(--muted);margin-top:6px;line-height:1.2}
+.pill{border:5px solid var(--navy);border-radius:30px;padding:14px 40px 6px;font-weight:800;font-size:60px;text-align:center;line-height:1.1;white-space:nowrap}
+.pill.red{background:var(--red);color:#fff;border-bottom:12px solid var(--red-d)}
+.pill.green{background:var(--green);color:#fff;border-bottom:12px solid var(--green-d)}
+.pill.blue{background:var(--blue);color:#fff;border-bottom:12px solid var(--blue-d)}
+.pill.white{background:#fff;color:var(--navy);border-bottom-width:12px}
+.pill.yellow{background:var(--yellow);color:var(--navy);border-bottom:12px solid #D9A21C}
+.big{font-size:200px}
+.row{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap}
+.num{width:140px;height:140px;border-radius:38px;display:grid;place-items:center;font-family:'Lilita One';font-size:96px;color:#fff;border:5px solid var(--navy);border-bottom-width:12px;background:var(--blue);padding-top:6px}
+.stamp{position:absolute;font-family:'Lilita One';font-size:64px;padding:8px 28px 0;border:6px solid;border-radius:18px;background:#fff}
+.stamp.ok{color:var(--green);border-color:var(--green)} .stamp.no{color:var(--red);border-color:var(--red)}
+.timer{position:relative;width:300px;height:300px}
+.timer svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.timer .n{position:absolute;inset:0;display:grid;place-items:center;font-family:'Lilita One';font-size:140px;padding-top:10px}
+.big-num{font-family:'Lilita One';font-size:170px;line-height:1}
+/* captions */
+#cap{position:absolute;left:60px;right:60px;top:1268px;height:200px;display:flex;align-items:center;justify-content:center;z-index:40}
+#cap .line{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 34px;text-align:center;max-width:960px}
+#cap .wd{font-family:'Lilita One';font-size:68px;line-height:1.12;color:#fff;position:relative;display:inline-block;z-index:0}
+#cap .wd::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:var(--navy);-webkit-text-stroke:16px var(--navy);text-shadow:0 7px 0 var(--navy)}
+#cap .wd.on{color:var(--yellow)}
+#cap .wd.k{color:#7FD0FF}
+</style></head>
+<body>
+<div id="bg"></div>
+<div id="deco"></div>
+<div id="brand"><img src="logo.png" alt=""> Ruang Latihan</div>
+<div id="prog"><div></div></div>
+<div id="stage"></div>
+<div id="cap"></div>
+<script>
+// ---------- helpers ----------
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease={out:x=>1-Math.pow(1-x,3),inOut:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+ back:x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},
+ elastic:x=>x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const EMO=/(\p{Extended_Pictographic}(️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*|[\u{1F1E6}-\u{1F1FF}]{2})/gu;
+const E=s=>String(s).replace(EMO,m=>`<span class="e">${m}</span>`);
+function h(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstElementChild}
+// outlined title: lines = [["TEXT","y"|"b"|"w"|"r"|"gr", sizePx]]
+function TT(lines,extra=''){return `<div class="ttl" ${extra}>`+lines.map(([t,c,s])=>{
+  const inner=c==='y'?`<span class="g">${esc(t)}</span>`:esc(t);
+  return `<span class="t ${c}" data-t="${esc(t)}" style="font-size:${s||110}px">${inner}</span>`}).join('')+`</div>`}
+
+// ---------- timeline ----------
+const DATA=window.DATA, WORDS=DATA.words, DUR=DATA.duration;
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9à-ÿ\-\s]/g,'').replace(/\s+/g,' ').trim();
+// find the time a phrase (as written in the script) starts; nth occurrence
+function at(phrase,nth=1,end=false){
+  const p=norm(phrase).split(' ');
+  const ws=[];WORDS.forEach((w,i)=>norm(w.w).split(' ').forEach(x=>ws.push({x,i})));
+  let c=0;
+  for(let i=0;i+p.length<=ws.length;i++){
+    let ok=true;for(let j=0;j<p.length;j++) if(ws[i+j].x!==p[j]){ok=false;break}
+    if(ok&&++c===nth){const w=WORDS[ws[end?i+p.length-1:i].i];return end?w.e:w.s}
+  }
+  throw new Error('phrase not found: '+phrase+' #'+nth);
+}
+const atEnd=(p,n=1)=>at(p,n,true);
+const SFX=[]; // {t,type,vol}
+const ANIMS=[];
+const sfx=(t,type,vol=1)=>SFX.push({t:+t.toFixed(3),type,vol});
+// element appears at t0 (anim kind), leaves at t1
+function show(el,t0,t1=Infinity,kind='pop',opt={}){
+  el.classList.add('a');const base=opt.base||'';const dur=opt.dur||.42;
+  if(opt.sound!==false) sfx(t0,opt.sound||({pop:'pop',drop:'pop',stamp:'stamp',slideL:'whoosh',slideR:'whoosh',up:'swish',zoom:'whoosh',fade:null}[kind]),opt.vol||1);
+  ANIMS.push(t=>{
+    if(t<t0||t>=t1+.3){el.style.opacity=0;el.style.visibility='hidden';return}
+    el.style.visibility='visible';
+    const p=clamp((t-t0)/dur), q=clamp((t-t1)/.25);
+    let o=1,tr='';
+    if(kind==='pop'){const s=.2+.8*ease.back(p);tr=`scale(${s})`;o=clamp(p*3)}
+    else if(kind==='drop'){tr=`translateY(${-260*(1-ease.back(p))}px)`;o=clamp(p*3)}
+    else if(kind==='stamp'){const s=1+1.6*(1-ease.out(p));tr=`scale(${s})`;o=clamp(p*4)}
+    else if(kind==='slideL'){tr=`translateX(${-1100*(1-ease.out(p))}px)`}
+    else if(kind==='slideR'){tr=`translateX(${1100*(1-ease.out(p))}px)`}
+    else if(kind==='up'){tr=`translateY(${120*(1-ease.out(p))}px)`;o=ease.out(p)}
+    else if(kind==='zoom'){tr=`scale(${.4+.6*ease.elastic(p)})`;o=clamp(p*3)}
+    else if(kind==='fade'){o=ease.out(p)}
+    if(q>0){o*=1-q;tr+=` scale(${1-.15*q})`}
+    if(opt.bob){tr+=` translateY(${Math.sin((t-t0)*2.4+(opt.ph||0))*opt.bob}px)`}
+    if(opt.rot!==undefined){tr+=` rotate(${opt.rot}deg)`}
+    el.style.opacity=o;el.style.transform=base+' '+tr;
+  });
+  return el;
+}
+const STAGE=document.getElementById('stage');
+// scene container visible from t0 to t1
+function scene(t0,t1,html='',cls=''){
+  const s=h(`<div class="sc ${cls}">${html}</div>`);STAGE.appendChild(s);
+  ANIMS.push(t=>{s.style.display=(t>=t0-.05&&t<t1+.35)?'flex':'none'});
+  return s;
+}
+function add(parent,html){const el=h(html);parent.appendChild(el);return el}
+// absolute positioned element in a scene
+function abs(parent,html,x,y){const el=h(html);el.style.position='absolute';el.style.left=x+'px';el.style.top=y+'px';parent.appendChild(el);return el}
+function anim(fn){ANIMS.push(fn)}
+// countdown ring
+function timer(parent,t0,secs,color='var(--orange)'){
+  const el=add(parent,`<div class="timer"><svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="112" fill="#fff" stroke="#16284F" stroke-width="14"/><circle class="ring" cx="130" cy="130" r="100" fill="none" stroke="${color}" stroke-width="26" stroke-dasharray="628.3" stroke-dashoffset="0"/></svg><div class="n">${secs}</div></div>`);
+  const ring=el.querySelector('.ring'),n=el.querySelector('.n');
+  for(let k=0;k<secs;k++) sfx(t0+k,'tick',.9);
+  sfx(t0+secs,'ding',.8);
+  anim(t=>{const p=clamp((t-t0)/secs);ring.style.strokeDashoffset=628.3*p;n.textContent=Math.max(0,Math.ceil(secs-(t-t0)))||'⏰';
+    if(n.textContent==='⏰'){n.innerHTML='<span class="e" style="font-size:110px">⏰</span>'}
+    const fr=(t-t0)%1;el.style.transform=`scale(${t>=t0&&t<t0+secs?1+.06*Math.max(0,1-fr*4):1})`});
+  return el;
+}
+// number roll-up text
+function counter(el,t0,t1,from,to,fmt=v=>Math.round(v)){anim(t=>{const p=ease.out(clamp((t-t0)/(t1-t0)));el.textContent=fmt(from+(to-from)*p)})}
+
+// ---------- decoration (per video) ----------
+function decorate(cfg){
+  const D=document.getElementById('deco');
+  (cfg.ghosts||['Aa','?','123','!']).forEach((g,i)=>{
+    const pos=[[30,330],[820,560],[50,1520],[780,1640]][i%4];
+    const el=abs(D,`<div class="ghost" style="font-size:${[150,130,120,130][i%4]}px">${esc(g)}</div>`,pos[0],pos[1]);
+    anim(t=>{el.style.transform=`translateY(${Math.sin(t*.6+i*1.7)*14}px) rotate(${Math.sin(t*.4+i)*4}deg)`});
+  });
+}
+// ---------- captions ----------
+const CAP=document.getElementById('cap');
+const KEY=window.KEYWORDS||[];
+function capRender(t){
+  const ch=DATA.chunks.find((c,i)=>{const nx=DATA.chunks[i+1];return t>=c.s-.08&&t<(nx?Math.min(nx.s-.08,c.e+.9):c.e+1.2)});
+  if(!ch){CAP.innerHTML='';CAP.dataset.k='';return}
+  const key=ch.i.join(',');
+  if(CAP.dataset.k!==key){
+    CAP.dataset.k=key;
+    CAP.innerHTML='<div class="line">'+ch.i.map(i=>{const d=WORDS[i].d;const k=WORDS[i].num||KEY.some(x=>norm(d).includes(x));
+      return `<span class="wd${k?' k':''}" data-i="${i}" data-t="${esc(d)}">${esc(d)}</span>`}).join('')+'</div>';
+  }
+  const p=ease.back(clamp((t-ch.s+.08)/.22));
+  CAP.firstChild.style.transform=`scale(${.7+.3*p})`;
+  CAP.querySelectorAll('.wd').forEach(el=>{const w=WORDS[+el.dataset.i];const on=t>=w.s-.04&&t<w.e+.1;el.classList.toggle('on',on);
+    el.style.transform=on?'scale(1.08) translateY(-4px)':''});
+}
+// ---------- main render ----------
+const BG=document.getElementById('bg'),PROG=document.querySelector('#prog div');
+window.render=t=>{
+  BG.style.transform=`translate(${(t*14)%60}px,${(t*9)%60}px)`;
+  PROG.style.width=(100*clamp(t/DUR))+'%';
+  for(const f of ANIMS) f(t);
+  capRender(t);
+};
+window.SFX=SFX;
+</script>
+<script src="scene.js"></script>
+<script>
+window.__ready=document.fonts.ready.then(()=>{render(0);return true});
+</script>
+</body></html>

@@ -4,8 +4,10 @@ The access token is NOT read here: the session's network proxy adds it to reques
 graph.facebook.com. Usage:
 
   python3 publish_ig.py <caption.txt> <image_url> [<image_url> ...]
+  python3 publish_ig.py --reel <caption.txt> <video_url> [<cover_url>]
 
 One URL posts a single image; 2-10 URLs post a carousel. Images must be public JPEG URLs.
+--reel posts an MP4 (H.264/AAC, 9:16) as a Reel that is also shared to the feed.
 """
 import json
 import sys
@@ -39,7 +41,30 @@ def wait_ready(container_id):
     raise SystemExit(f"container {container_id} not ready in time")
 
 
+def reel():
+    caption = open(sys.argv[2], encoding="utf-8").read().strip()
+    params = dict(media_type="REELS", video_url=sys.argv[3], caption=caption, share_to_feed="true")
+    if len(sys.argv) > 4:
+        params["cover_url"] = sys.argv[4]
+    container = call("POST", f"{IG_USER}/media", **params)["id"]
+    print("reel container", container, flush=True)
+    for _ in range(120):
+        st = call("GET", container, fields="status_code,status")
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise SystemExit(f"container {container} failed: {st}")
+        time.sleep(10)
+    else:
+        raise SystemExit("reel not processed in time")
+    media_id = call("POST", f"{IG_USER}/media_publish", creation_id=container)["id"]
+    info = call("GET", media_id, fields="permalink,timestamp,media_type")
+    print(json.dumps({"media_id": media_id, **info}))
+
+
 def main():
+    if sys.argv[1] == "--reel":
+        return reel()
     caption = open(sys.argv[1], encoding="utf-8").read().strip()
     urls = sys.argv[2:]
     if len(urls) == 1:

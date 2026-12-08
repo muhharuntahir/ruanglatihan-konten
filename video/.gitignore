@@ -1,0 +1,5 @@
+audio/
+out/
+node_modules/
+build/
+data/*.align.json
