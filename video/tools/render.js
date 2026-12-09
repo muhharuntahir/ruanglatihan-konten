@@ -6,7 +6,8 @@ const args = process.argv.slice(2), n = args[0];
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 const FPS = +(opt('--fps') || 30), WORKERS = +(opt('--workers') || 3);
 const data = JSON.parse(fs.readFileSync(`${ROOT}/data/v${n}.json`, 'utf8'));
-const sceneSrc = fs.readFileSync(`${ROOT}/scenes/v${n}.js`, 'utf8');
+const AD = +n >= 100;
+const sceneSrc = AD ? `const VARIANT=${n - 100};\n` + fs.readFileSync(`${ROOT}/scenes/ad-common.js`, 'utf8') : fs.readFileSync(`${ROOT}/scenes/v${n}.js`, 'utf8');
 const out = `${ROOT}/build/${n}`; fs.mkdirSync(out, { recursive: true });
 
 async function open(browser) {
@@ -14,7 +15,7 @@ async function open(browser) {
   page.on('pageerror', e => { console.error('PAGE ERROR', e.message); process.exit(1); });
   await page.addInitScript(`window.DATA=${JSON.stringify(data)};`);
   await page.route('**/scene.js', r => r.fulfill({ contentType: 'text/javascript', body: sceneSrc }));
-  await page.goto('file://' + ROOT + '/engine/engine.html');
+  await page.goto('file://' + ROOT + (AD ? '/engine/ad.html' : '/engine/engine.html'));
   await page.evaluate(() => window.__ready);
   return page;
 }

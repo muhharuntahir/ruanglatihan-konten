@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--navy:#16284F;--blue:#1F7AE0;--blue-d:#145DB0;--sky:#21A6F3;--sky-d:#0E86D4;--orange:#FF9A1F;--yellow:#FFC93C;
+--red:#EF3B4E;--red-d:#B81F33;--green:#3DBE5B;--green-d:#2A9444;--purple:#9B6BE8;--muted:#5A6785;--bgc:#EAF6FD}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Baloo 2','Noto Color Emoji',sans-serif;color:var(--navy);background:var(--bgc);position:relative}
+#bg{position:absolute;inset:-60px;background:radial-gradient(#CFE7F7 3px,transparent 3.5px) 0 0/44px 44px,var(--bgc)}
+.bgl{position:absolute;inset:0;opacity:0}
+.bg-burst{background:repeating-conic-gradient(from 0deg at 50% 42%,#1FA0F0 0 9deg,#2BAEF7 9deg 18deg)}
+.bg-night{background:radial-gradient(circle at 50% 40%,#1F4E7A,#0E2440 70%)}
+.bg-grey{background:radial-gradient(#C9D0DA 3px,transparent 3.5px) 0 0/44px 44px,#DDE2E9}
+.bg-navy{background:radial-gradient(circle at 50% 35%,#1E4F86,#0D2346 75%)}
+.e{font-family:'Noto Color Emoji';font-weight:400;line-height:1;display:inline-block}
+.spark{position:absolute;color:#9FD3F5;font-family:'Lilita One';z-index:1}
+#stage{position:absolute;left:0;top:330px;width:1080px;height:960px;z-index:10}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:0 56px}
+.a{will-change:transform,opacity}
+.ttl{font-family:'Lilita One';text-align:center;line-height:1.02;letter-spacing:1px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ttl .t{position:relative;display:inline-block;z-index:0;white-space:nowrap}
+.ttl .t::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:var(--navy);-webkit-text-stroke:var(--sw,16px) var(--navy);text-shadow:0 9px 0 var(--navy)}
+.ttl .y .g{background:linear-gradient(180deg,#FFD84D 20%,var(--orange) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl .b{color:var(--sky)} .ttl .w{color:#fff} .ttl .r{color:#FF5466} .ttl .gr{color:#4CD36B}
+.lbl{font-weight:800;font-size:34px;color:#fff;border-radius:999px;padding:4px 24px 0;border:4px solid var(--navy);white-space:nowrap}
+.lbl.o{background:var(--orange)} .lbl.bl{background:var(--sky)} .lbl.g{background:var(--green)} .lbl.r{background:var(--red)}
+.card{background:#fff;border:5px solid var(--navy);border-bottom-width:13px;border-radius:34px;padding:26px 32px 18px;position:relative}
+.card .tag{position:absolute;top:-28px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--yellow);border:4px solid var(--navy);border-radius:999px;padding:4px 26px 0;font-weight:800;font-size:34px;white-space:nowrap}
+.pill{border:5px solid var(--navy);border-radius:28px;padding:12px 36px 4px;font-weight:800;font-size:56px;text-align:center;line-height:1.1;white-space:nowrap}
+.pill.red{background:var(--red);color:#fff;border-bottom:12px solid var(--red-d)}
+.pill.green{background:var(--green);color:#fff;border-bottom:12px solid var(--green-d)}
+.pill.blue{background:var(--sky);color:#fff;border-bottom:12px solid var(--sky-d)}
+.pill.white{background:#fff;color:var(--navy);border-bottom-width:12px}
+.pill.yellow{background:var(--yellow);color:var(--navy);border-bottom:12px solid #D9A21C}
+.row{display:flex;align-items:flex-end;justify-content:center;gap:30px}
+.col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.li{display:flex;align-items:center;gap:18px;font-weight:800;font-size:46px;line-height:1.1;padding:10px 0}
+.li .ic{flex:none;width:66px;height:66px;border-radius:18px;border:4px solid var(--navy);display:grid;place-items:center;font-family:'Lilita One';font-size:30px;color:#fff;padding-top:3px}
+.mk{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:32px;font-weight:800;border:4px solid var(--navy);margin-left:auto}
+.bubble{position:relative;background:#fff;border:5px solid var(--navy);border-radius:40px;padding:18px 34px 10px;font-weight:800;font-size:50px;line-height:1.15;text-align:center}
+.bubble::after{content:'';position:absolute;left:var(--tx,50%);bottom:-34px;width:40px;height:40px;background:#fff;border-right:5px solid var(--navy);border-bottom:5px solid var(--navy);transform:translateX(-50%) rotate(45deg) skew(10deg,10deg)}
+/* phone */
+.phone{width:430px;height:800px;border:14px solid var(--navy);border-radius:62px;background:#F4F9FF;position:relative;overflow:hidden;box-shadow:0 14px 0 rgba(10,30,60,.35)}
+.phone .notch{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:130px;height:30px;background:var(--navy);border-radius:20px;z-index:3}
+.phone .bar{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,#2BAEF7,#1F8FE0);display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 14px;color:#fff;font-weight:800;font-size:30px}
+.phone .bar span{background:rgba(255,255,255,.22);border-radius:99px;padding:4px 14px 0}
+.phone .scr{position:absolute;left:0;right:0;top:120px;bottom:0;padding:20px 20px}
+.mis{background:#fff;border:4px solid #D5E3F1;border-radius:22px;padding:12px 16px 10px;margin-bottom:14px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:27px;line-height:1.1}
+.mis .pb{height:14px;background:#E3EDF7;border-radius:99px;margin-top:8px;overflow:hidden}
+.mis .pb div{height:100%;background:var(--green);border-radius:99px}
+.mis .ck{flex:none;width:44px;height:44px;border-radius:50%;border:4px solid #C9D7E6;display:grid;place-items:center;color:#fff;font-size:26px}
+.mis.done .ck{background:var(--green);border-color:var(--green-d)}
+/* sticky offer */
+#offer{position:absolute;left:40px;right:40px;top:150px;height:150px;z-index:60;display:flex;align-items:center;justify-content:space-between}
+#offer .brand{display:flex;align-items:center;gap:10px;background:#fff;border:4px solid var(--navy);border-radius:999px;padding:6px 24px 2px 10px;font-weight:800;font-size:32px}
+#offer .brand img{width:52px;height:52px;object-fit:contain}
+#offer .price{background:var(--red);color:#fff;border:4px solid var(--navy);border-bottom:10px solid var(--red-d);border-radius:22px;padding:4px 22px 0;text-align:center;line-height:1;transform:rotate(-3deg)}
+#offer .price b{font-family:'Lilita One';font-weight:400;font-size:52px;display:block}
+#offer .price small{font-weight:800;font-size:24px}
+.seal{width:150px;height:150px;border-radius:50%;background:var(--green);border:5px solid var(--navy);box-shadow:0 7px 0 var(--navy);display:grid;place-items:center;color:#fff;text-align:center}
+.seal>div{width:124px;height:124px;border-radius:50%;border:3px dashed #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.95}
+.seal b{font-weight:800;font-size:19px;letter-spacing:.5px}
+.seal big{font-family:'Lilita One';font-size:36px;-webkit-text-stroke:2px var(--navy);paint-order:stroke fill}
+.seal small{font-weight:800;font-size:14px}
+/* captions */
+#cap{position:absolute;left:50px;right:50px;top:1312px;height:190px;display:flex;align-items:center;justify-content:center;z-index:70}
+#cap .line{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;text-align:center;max-width:980px}
+#cap .wd{font-family:'Lilita One';font-size:66px;line-height:1.12;color:#fff;position:relative;display:inline-block;z-index:0}
+#cap .wd::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:var(--navy);-webkit-text-stroke:15px var(--navy);text-shadow:0 7px 0 var(--navy)}
+#cap .wd.on{color:var(--yellow)}
+#cap .wd.k{color:#7FD0FF}
+#cap .wd.k.on{color:var(--yellow)}
+</style></head>
+<body>
+<div id="bg"></div>
+<div id="bgs"></div>
+<div id="deco"></div>
+<div id="stage"></div>
+<div id="offer"></div>
+<div id="cap"></div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease={out:x=>1-Math.pow(1-x,3),inOut:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+ back:x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},
+ elastic:x=>x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EMO=/(\p{Extended_Pictographic}(️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*|[\u{1F1E6}-\u{1F1FF}]{2})/gu;
+const E=s=>String(s).replace(EMO,m=>`<span class="e">${m}</span>`);
+function h(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstElementChild}
+function TT(lines,extra=''){return `<div class="ttl" ${extra}>`+lines.map(([t,c,s])=>{
+  const inner=c==='y'?`<span class="g">${esc(t)}</span>`:esc(t);
+  return `<span class="t ${c}" data-t="${esc(t)}" style="font-size:${s||110}px">${inner}</span>`}).join('')+`</div>`}
+const DATA=window.DATA, WORDS=DATA.words, DUR=DATA.duration;
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9à-ÿ\-\s]/g,'').replace(/\s+/g,' ').trim();
+function at(phrase,nth=1,end=false){
+  const p=norm(phrase).split(' ');
+  const ws=[];WORDS.forEach((w,i)=>norm(w.w).split(' ').forEach(x=>ws.push({x,i})));
+  let c=0;
+  for(let i=0;i+p.length<=ws.length;i++){
+    let ok=true;for(let j=0;j<p.length;j++) if(ws[i+j].x!==p[j]){ok=false;break}
+    if(ok&&++c===nth){const w=WORDS[ws[end?i+p.length-1:i].i];return end?w.e:w.s}
+  }
+  throw new Error('phrase not found: '+phrase+' #'+nth);
+}
+const atEnd=(p,n=1)=>at(p,n,true);
+function atAfter(p,tmin){for(let k=1;k<60;k++){let t;try{t=at(p,k)}catch(e){break}if(t>=tmin-.01)return t}throw new Error('not after: '+p)}
+const SFX=[],ANIMS=[];
+const sfx=(t,type,vol=1)=>{if(t>=0)SFX.push({t:+t.toFixed(3),type,vol})};
+function show(el,t0,t1=Infinity,kind='pop',opt={}){
+  el.classList.add('a');const base=opt.base||'';const dur=opt.dur||.42;
+  if(opt.sound!==false) sfx(t0,opt.sound||({pop:'pop',drop:'pop',stamp:'stamp',slideL:'whoosh',slideR:'whoosh',up:'swish',zoom:'whoosh',fade:null}[kind]),opt.vol||1);
+  ANIMS.push(t=>{
+    if(t<t0||t>=t1+.3){el.style.opacity=0;el.style.visibility='hidden';return}
+    el.style.visibility='visible';
+    const p=clamp((t-t0)/dur), q=clamp((t-t1)/.25);
+    let o=1,tr='';
+    if(kind==='pop'){const s=.2+.8*ease.back(p);tr=`scale(${s})`;o=clamp(p*3)}
+    else if(kind==='drop'){tr=`translateY(${-260*(1-ease.back(p))}px)`;o=clamp(p*3)}
+    else if(kind==='stamp'){const s=1+1.6*(1-ease.out(p));tr=`scale(${s})`;o=clamp(p*4)}
+    else if(kind==='slideL'){tr=`translateX(${-1100*(1-ease.out(p))}px)`}
+    else if(kind==='slideR'){tr=`translateX(${1100*(1-ease.out(p))}px)`}
+    else if(kind==='up'){tr=`translateY(${120*(1-ease.out(p))}px)`;o=ease.out(p)}
+    else if(kind==='zoom'){tr=`scale(${.4+.6*ease.elastic(p)})`;o=clamp(p*3)}
+    else if(kind==='fade'){o=ease.out(p)}
+    if(q>0){o*=1-q;tr+=` scale(${1-.15*q})`}
+    if(opt.bob){tr+=` translateY(${Math.sin((t-t0)*2.4+(opt.ph||0))*opt.bob}px)`}
+    if(opt.wig){tr+=` rotate(${Math.sin((t-t0)*9)*opt.wig*Math.max(0,1-(t-t0)/1.2)}deg)`}
+    if(opt.rot!==undefined){tr+=` rotate(${opt.rot}deg)`}
+    el.style.opacity=o;el.style.transform=base+' '+tr;
+  });
+  return el;
+}
+const STAGE=document.getElementById('stage');
+function scene(t0,t1,html='',cls=''){
+  const s=h(`<div class="sc ${cls}">${html}</div>`);STAGE.appendChild(s);
+  ANIMS.push(t=>{s.style.display=(t>=t0-.05&&t<t1+.35)?'flex':'none'});
+  return s;
+}
+function add(parent,html){const el=h(html);parent.appendChild(el);return el}
+function abs(parent,html,x,y){const el=h(html);el.style.position='absolute';el.style.left=x+'px';el.style.top=y+'px';parent.appendChild(el);return el}
+function anim(fn){ANIMS.push(fn)}
+function counter(el,t0,t1,from,to,fmt=v=>Math.round(v)){anim(t=>{const p=ease.out(clamp((t-t0)/(t1-t0)));el.textContent=fmt(from+(to-from)*p)})}
+const rp=v=>'Rp'+Math.round(v).toLocaleString('id-ID');
+// background layer that fades in between t0 and t1
+function bgLayer(cls,t0,t1){const el=h(`<div class="bgl ${cls}"></div>`);document.getElementById('bgs').appendChild(el);
+  anim(t=>{const o=Math.min(clamp((t-t0+.2)/.3),1-clamp((t-t1)/.3));el.style.opacity=o;if(cls==='bg-burst')el.style.transform=`rotate(${t*6}deg) scale(1.9)`});return el}
+
+// ---------- characters (flat style) ----------
+const SKIN='#F6C9A4',HAIR='#262A3B';
+function face(cx,cy,mood,s=1){
+  const eye=(x)=>{
+    if(mood==='happy'||mood==='love') return `<path d="M${x-9} ${cy+2} q9 -12 18 0" stroke="${HAIR}" stroke-width="${5*s}" fill="none" stroke-linecap="round"/>`;
+    if(mood==='sad'||mood==='worry') return `<circle cx="${x}" cy="${cy+4}" r="${6.5*s}" fill="${HAIR}"/><path d="M${x-12} ${cy-12} l24 ${x<cx?8:-8}" stroke="${HAIR}" stroke-width="${4*s}" stroke-linecap="round" transform="scale(1)"/>`;
+    if(mood==='wow') return `<circle cx="${x}" cy="${cy+2}" r="${8*s}" fill="${HAIR}"/><circle cx="${x+3}" cy="${cy-1}" r="${3*s}" fill="#fff"/>`;
+    return `<circle cx="${x}" cy="${cy+3}" r="${7*s}" fill="${HAIR}"/><circle cx="${x+2.5}" cy="${cy}" r="${2.6*s}" fill="#fff"/>`;
+  };
+  const d=22*s, m=cy+26*s;
+  let mouth;
+  if(mood==='happy'||mood==='love') mouth=`<path d="M${cx-15*s} ${m-4} Q${cx} ${m+20*s} ${cx+15*s} ${m-4} Z" fill="#8A2C3A"/><path d="M${cx-8*s} ${m+6*s} Q${cx} ${m+2} ${cx+8*s} ${m+6*s} Q${cx} ${m+14*s} ${cx-8*s} ${m+6*s}Z" fill="#F07A8A"/>`;
+  else if(mood==='sad') mouth=`<path d="M${cx-12*s} ${m+8} Q${cx} ${m-4} ${cx+12*s} ${m+8}" stroke="#8A2C3A" stroke-width="${5*s}" fill="none" stroke-linecap="round"/>`;
+  else if(mood==='worry') mouth=`<path d="M${cx-12*s} ${m+4} q6 -6 12 0 q6 6 12 0" stroke="#8A2C3A" stroke-width="${4.5*s}" fill="none" stroke-linecap="round"/>`;
+  else if(mood==='wow') mouth=`<ellipse cx="${cx}" cy="${m+4}" rx="${9*s}" ry="${12*s}" fill="#8A2C3A"/>`;
+  else mouth=`<path d="M${cx-10*s} ${m} Q${cx} ${m+10*s} ${cx+10*s} ${m}" stroke="#8A2C3A" stroke-width="${5*s}" fill="none" stroke-linecap="round"/>`;
+  const cheeks=`<ellipse cx="${cx-d-12*s}" cy="${cy+18*s}" rx="${11*s}" ry="${7*s}" fill="#FF8FA0" opacity=".45"/><ellipse cx="${cx+d+12*s}" cy="${cy+18*s}" rx="${11*s}" ry="${7*s}" fill="#FF8FA0" opacity=".45"/>`;
+  const tear=mood==='sad'?`<path d="M${cx+d+2} ${cy+14} q-6 12 0 16 q6 -4 0 -16Z" fill="#7FC8F8"/>`:'';
+  return eye(cx-d)+eye(cx+d)+cheeks+mouth+tear;
+}
+// kind: boy|girl ; opt: mood, arm (down|up|wave|cheer), hold (tablet|book|paper|null), w
+function KID(kind,o={}){
+  const mood=o.mood||'neutral',arm=o.arm||'down',w=(o.w||220)*1.35;
+  const shirt=kind==='boy'?'#FF9A1F':'#21A6F3', pants='#1C4F86';
+  const legs=kind==='boy'
+    ?`<rect x="76" y="262" width="20" height="58" rx="8" fill="${pants}"/><rect x="104" y="262" width="20" height="58" rx="8" fill="${pants}"/>`
+    :`<rect x="80" y="268" width="14" height="52" rx="6" fill="${SKIN}"/><rect x="106" y="268" width="14" height="52" rx="6" fill="${SKIN}"/><path d="M60 240 L140 240 L152 282 L48 282Z" fill="#1E4F86"/>`;
+  const shoes=`<ellipse cx="84" cy="322" rx="17" ry="9" fill="#1F2433"/><ellipse cx="116" cy="322" rx="17" ry="9" fill="#1F2433"/>`;
+  const armL=`<path d="M70 190 Q52 220 56 255" stroke="${shirt}" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="56" cy="258" r="11" fill="${SKIN}"/>`;
+  let armR;
+  if(arm==='up') armR=`<path d="M130 188 Q160 150 158 108" stroke="${shirt}" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="158" cy="102" r="12" fill="${SKIN}"/>`;
+  else if(arm==='cheer') armR=`<path d="M130 188 Q160 150 158 108" stroke="${shirt}" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="158" cy="102" r="12" fill="${SKIN}"/>`;
+  else armR=`<path d="M130 190 Q148 220 144 255" stroke="${shirt}" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="144" cy="258" r="11" fill="${SKIN}"/>`;
+  const armL2=arm==='cheer'?`<path d="M70 188 Q40 150 42 108" stroke="${shirt}" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="42" cy="102" r="12" fill="${SKIN}"/>`:armL;
+  let hold='';
+  if(o.hold==='tablet') hold=`<rect x="62" y="206" width="76" height="54" rx="8" fill="#1C4F86"/><rect x="68" y="212" width="64" height="42" rx="4" fill="#8FD3FF"/><path d="M100 220 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1Z" fill="#FFC93C"/><circle cx="62" cy="234" r="11" fill="${SKIN}"/><circle cx="138" cy="234" r="11" fill="${SKIN}"/>`;
+  if(o.hold==='book') hold=`<rect x="66" y="204" width="68" height="56" rx="6" fill="#EF3B4E"/><rect x="72" y="210" width="56" height="44" rx="3" fill="#fff"/><line x1="100" y1="210" x2="100" y2="254" stroke="#EF3B4E" stroke-width="4"/><circle cx="64" cy="232" r="11" fill="${SKIN}"/><circle cx="136" cy="232" r="11" fill="${SKIN}"/>`;
+  if(o.hold==='paper') hold=`<rect x="70" y="198" width="60" height="70" rx="5" fill="#fff" stroke="#C9D3E6" stroke-width="3"/><line x1="80" y1="214" x2="120" y2="214" stroke="#9AA8C2" stroke-width="4"/><line x1="80" y1="228" x2="120" y2="228" stroke="#9AA8C2" stroke-width="4"/><line x1="80" y1="242" x2="108" y2="242" stroke="#9AA8C2" stroke-width="4"/><circle cx="68" cy="236" r="11" fill="${SKIN}"/><circle cx="132" cy="236" r="11" fill="${SKIN}"/>`;
+  const armsDrawn=o.hold&&arm==='down'?'':(armL2+armR);
+  const hairBack=kind==='girl'?`<circle cx="42" cy="92" r="26" fill="${HAIR}"/><circle cx="158" cy="92" r="26" fill="${HAIR}"/><circle cx="58" cy="76" r="7" fill="#EF3B4E"/><circle cx="142" cy="76" r="7" fill="#EF3B4E"/>`:'';
+  const hairTop=kind==='boy'
+    ?`<path d="M42 122 Q36 58 100 56 Q164 58 158 122 Q152 94 130 88 Q112 102 82 92 Q60 96 42 122Z" fill="${HAIR}"/><path d="M96 58 q10 -18 22 -10" stroke="${HAIR}" stroke-width="8" fill="none" stroke-linecap="round"/>`
+    :`<path d="M42 124 Q34 56 100 54 Q166 56 158 124 Q148 92 118 86 Q104 98 100 86 Q90 100 70 94 Q52 100 42 124Z" fill="${HAIR}"/>`;
+  return `<svg class="kid" width="${w}" height="${w*1.7}" viewBox="0 0 200 340" overflow="visible">
+    <ellipse cx="100" cy="328" rx="62" ry="9" fill="#16284F" opacity=".12"/>
+    ${hairBack}${legs}${shoes}
+    <rect x="62" y="170" width="76" height="${kind==='boy'?100:78}" rx="26" fill="${shirt}"/>
+    ${kind==='girl'?'':`<rect x="62" y="236" width="76" height="34" rx="10" fill="${pants}"/>`}
+    ${armsDrawn}${hold}
+    <circle cx="44" cy="126" r="11" fill="${SKIN}"/><circle cx="156" cy="126" r="11" fill="${SKIN}"/>
+    <circle cx="100" cy="120" r="58" fill="${SKIN}"/>
+    ${hairTop}${face(100,120,mood)}
+  </svg>`;
+}
+// woman with hijab: kind mom (purple) | teacher (teal) | friend (pink)
+function MOM(o={}){
+  const w=(o.w||240)*1.35, mood=o.mood||'happy';
+  const hj={mom:'#B47BE6',teacher:'#2FB8A6',friend:'#F07BA8'}[o.kind||'mom'], dr={mom:'#1F4A7C',teacher:'#25476E',friend:'#5A3E86'}[o.kind||'mom'];
+  const armUp=o.arm==='up'?`<path d="M136 210 Q172 170 170 120" stroke="${dr}" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="170" cy="114" r="12" fill="${SKIN}"/>`:'';
+  const cheek=o.arm==='cheek'?`<circle cx="62" cy="150" r="13" fill="${SKIN}"/>`:'';
+  return `<svg class="kid" width="${w}" height="${w*2}" viewBox="0 0 200 400" overflow="visible">
+    <ellipse cx="100" cy="392" rx="70" ry="9" fill="#16284F" opacity=".12"/>
+    <path d="M58 180 Q100 160 142 180 L160 384 Q100 396 40 384Z" fill="${dr}"/>
+    <rect x="72" y="380" width="22" height="10" rx="5" fill="#1F2433"/><rect x="106" y="380" width="22" height="10" rx="5" fill="#1F2433"/>
+    <path d="M30 120 Q30 40 100 40 Q170 40 170 120 L176 228 Q100 252 24 228Z" fill="${hj}"/>
+    <ellipse cx="100" cy="124" rx="50" ry="56" fill="${SKIN}"/>
+    <path d="M50 110 Q52 70 100 66 Q148 70 150 110 Q132 84 100 84 Q68 84 50 110Z" fill="${hj}"/>
+    ${face(100,122,mood,.9)}${armUp}${cheek}
+  </svg>`;
+}
+const kidEl=(kind,o)=>`<div class="col">${o&&o.label?`<div class="lbl ${o.lc||'o'}">${esc(o.label)}</div>`:''}${KID(kind,o||{})}</div>`;
+
+// ---------- decoration ----------
+function decorate(){
+  const D=document.getElementById('deco');
+  [['+',80,400,46],['○',940,460,40],['+',960,980,52],['○',70,1180,36],['+',520,330,34],['○',200,760,30],['+',880,1240,40]].forEach(([c,x,y,s],i)=>{
+    const el=abs(D,`<div class="spark" style="font-size:${s}px">${c}</div>`,x,y);
+    anim(t=>{el.style.transform=`translateY(${Math.sin(t*.8+i*1.3)*12}px) rotate(${t*20+i*40}deg)`});
+  });
+}
+// ---------- sticky offer header ----------
+function offer(t0,t1){
+  const O=document.getElementById('offer');
+  const b=add(O,`<div class="brand"><img src="logo.png"> Ruang Latihan</div>`);
+  const r=add(O,`<div style="display:flex;align-items:center;gap:14px"><div class="price"><b>Rp99.000</b><small>sekali bayar</small></div><div class="seal" style="width:130px;height:130px"><div style="width:106px;height:106px"><span class="e" style="font-size:24px">🛡️</span><b style="font-size:16px">GARANSI</b><big style="font-size:30px">7 HARI</big><small style="font-size:12px">UANG KEMBALI</small></div></div></div>`);
+  show(b,t0,t1,'slideL',{sound:false});show(r,t0+.15,t1,'pop',{sound:'sparkle'});
+  const seal=r.querySelector('.seal');anim(t=>{seal.style.transform=`rotate(${8+Math.sin(t*2)*4}deg)`});
+}
+function seal(size=230){const k=size/150;return `<div class="seal" style="width:${size}px;height:${size}px"><div style="width:${124*k}px;height:${124*k}px"><span class="e" style="font-size:${30*k}px">🛡️</span><b style="font-size:${19*k}px">GARANSI</b><big style="font-size:${36*k}px">7 HARI</big><small style="font-size:${14*k}px">UANG KEMBALI</small></div></div>`}
+// ---------- captions ----------
+const CAP=document.getElementById('cap');
+const KEY=window.KEYWORDS||[];
+function capRender(t){
+  const ch=DATA.chunks.find((c,i)=>{const nx=DATA.chunks[i+1];return t>=c.s-.08&&t<(nx?Math.min(nx.s-.08,c.e+.9):c.e+1.2)});
+  if(!ch){CAP.innerHTML='';CAP.dataset.k='';return}
+  const key=ch.i.join(',');
+  if(CAP.dataset.k!==key){
+    CAP.dataset.k=key;
+    CAP.innerHTML='<div class="line">'+ch.i.map(i=>{const d=WORDS[i].d;const k=WORDS[i].num||KEY.some(x=>norm(d).includes(x));
+      return `<span class="wd${k?' k':''}" data-i="${i}" data-t="${esc(d)}">${esc(d)}</span>`}).join('')+'</div>';
+  }
+  const p=ease.back(clamp((t-ch.s+.08)/.22));
+  CAP.firstChild.style.transform=`scale(${.7+.3*p})`;
+  CAP.querySelectorAll('.wd').forEach(el=>{const w=WORDS[+el.dataset.i];const on=t>=w.s-.04&&t<w.e+.1;el.classList.toggle('on',on);
+    el.style.transform=on?'scale(1.08) translateY(-4px)':''});
+}
+const BG=document.getElementById('bg');
+window.render=t=>{
+  BG.style.transform=`translate(${(t*10)%44}px,${(t*6)%44}px)`;
+  for(const f of ANIMS) f(t);
+  capRender(t);
+};
+window.SFX=SFX;
+</script>
+<script src="scene.js"></script>
+<script>
+window.__ready=document.fonts.ready.then(()=>{
+  document.querySelectorAll('.sc').forEach(sc=>sc.style.display='flex');
+  document.querySelectorAll('.ttl .t, .pill').forEach(el=>{
+    let fs=parseFloat(getComputedStyle(el).fontSize),guard=0;
+    const max=+(el.dataset.max||el.closest('[data-max]')?.dataset.max||960);
+    while(el.scrollWidth>max&&guard++<40){fs*=0.96;el.style.fontSize=fs+'px'}
+  });
+  render(0);return true});
+</script>
+</body></html>

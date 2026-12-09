@@ -3,3 +3,7 @@ out/
 node_modules/
 build/
 data/*.align.json
+__pycache__/
+scenes/ad-*.js
+data/v1[0-9][0-9].json
+tools/cut_short.py

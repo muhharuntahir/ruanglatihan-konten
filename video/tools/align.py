@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from silences import silences
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NASKAH = os.path.join(ROOT, "..", "naskah", "narasi-batch-01.md")
+NASKAH = os.environ.get("NASKAH") or os.path.join(ROOT, "..", "naskah", "narasi-batch-01.md")
 
 def script(n):
     md = open(NASKAH, encoding="utf-8").read()

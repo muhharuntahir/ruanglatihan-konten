@@ -49,6 +49,8 @@ SOUNDS = {
     "correct": lambda: 0.4 * np.concatenate([tone(784, 0.12, d=0.08, harm=(1, 2)), tone(1046.5, 0.5, d=0.2, harm=(1, 2, 3))]),
     "wrong": lambda: 0.3 * np.concatenate([tone(220, 0.18, d=0.2, harm=(1, 2, 3, 4)), tone(160, 0.35, d=0.25, harm=(1, 2, 3, 4))]),
     "boing": lambda: 0.4 * tone(300, 0.4, d=0.18, fend=700, harm=(1, 2)),
+    "coin": lambda: 0.3 * np.concatenate([tone(1568, 0.06, d=0.04, harm=(1, 2)), tone(2093, 0.35, d=0.14, harm=(1, 2))]),
+    "levelup": lambda: 0.35 * np.concatenate([tone(f, 0.11, d=0.09, harm=(1, 2)) for f in (523.3, 659.3, 784, 1046.5)] + [tone(1318.5, 0.6, d=0.25, harm=(1, 2, 3))]),
     "sparkle": lambda: 0.25 * mx(*[delay(tone(f, 0.3, d=0.08), i * 0.05) for i, f in enumerate([1568, 2093, 2637, 3136])]),
 }
 
