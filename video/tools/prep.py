@@ -9,6 +9,13 @@ GAPS = {
     6: [("Mulai!", 1, 6.5), ("Mulai!", 2, 7.0)],
     8: [("keempat?", 1, 2.0), ("hari?", 1, 2.0), ("mungkin?", 1, 2.0)],
     10: [("Mulai!", 1, 10.0)],
+    11: [("Ahmad?", 1, 2.0), ("tersisa?", 1, 2.0), ("dimakamkan?", 1, 2.0)],
+    12: [("Kenapa?", 1, 2.0), ("bisa?", 1, 2.0), ("bisa?", 2, 2.0)],
+    13: [("basah?", 1, 2.0), ("kepala?", 1, 2.0), ("menggigit?", 1, 2.0)],
+    14: [("apa?", 1, 2.0), ("tersisa?", 1, 2.0), ("lima?", 1, 2.0)],
+    15: [("siapa?", 1, 2.0), ("siapa?", 2, 2.0), ("itu?", 1, 2.0)],
+    16: [("mana?", 1, 2.0), ("caranya?", 1, 2.0), ("bisa?", 1, 2.0)],
+    17: [("terowongan?", 1, 2.0), ("itu?", 1, 2.0), ("bata?", 1, 2.0)],
 }
 DIG = {"nol":0,"satu":1,"dua":2,"tiga":3,"empat":4,"lima":5,"enam":6,"tujuh":7,"delapan":8,"sembilan":9,
        "sepuluh":10,"sebelas":11,"seratus":100,"seribu":1000}
