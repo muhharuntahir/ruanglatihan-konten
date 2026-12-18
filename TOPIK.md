@@ -41,5 +41,10 @@ Instagram + Facebook Page. Reels pagi 09.00–11.00 WIB (jam acak), carousel mal
 Video: 3 soal yang bikin kebanyakan orang salah (raket-kok, 5 mesin, eceng gondok) · Kata bahasa Belanda sehari-hari · 5 kebiasaan anak yang tanda cerdas · Kali 11 dalam 2 detik · Merek yang sering salah diucapkan · Tes fokus efek Stroop · Kenapa anak cepat hafal lagu · 3 teka-teki jawabannya di depan mata · Password anak 123456 · Tes ingatan 10 benda (teknik cerita)
 Carousel: benda kamar mandi dalam bahasa Inggris · screen time sesuai umur · lanjutkan peribahasa · trik kali 5 · mainan motorik halus · jam dalam bahasa Inggris · tes pola gambar · menabung 3 toples · then/than lose/loose quite/quiet · permainan 5 menit sebelum tidur
 
+## Batch 02: terjadwal (naskah: naskah/narasi-batch-02.md, file: posts/2026-12-19-hari11 … posts/2026-12-25-hari17)
+Reels saja (carousel dihentikan 15 Des), Instagram + Facebook Page, 09.00–11.00 WIB jam acak, tanpa musik. Gaya teka-teki "jawabannya di depan mata" (Reels 15 Des viral >100rb tayangan).
+Video: Part 2 (5 anak perempuan, 17 domba kecuali 9, pesawat di perbatasan) · Tepuk jidat (sopir jalan kaki, bapak botak, kembar tiga) · Coba tanya anakmu (handuk, botol, sisir) · Jangan buru-buru (rumah 1 lantai tanpa tangga, lilin padam, kurangi 5 dari 25) · Tebak aku siapa (peta, sunyi, kata "salah") · Kamu detektif (2 tukang cukur, sungai kering, lahir 29 Februari) · Pakai otak bukan otot (kempiskan ban, lubang tanpa tanah, batu bata 2 kg)
+Hindari teka-teki hitungan yang mirip konten lama (permintaan pemilik).
+
 ## Draf (belum diposting)
 - Gambar kuis: "Kakiku KESEMUTAN" bahasa Inggrisnya apa? (A/B/C)

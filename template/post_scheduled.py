@@ -36,7 +36,7 @@ def main(folder, kind):
     caption = open(cap_file, encoding="utf-8").read().strip()
     first = caption.split("\n")[0].strip()
     base = RAW + urllib.parse.quote(folder) + "/"
-    imgs = [base + "ig-4x5/" + f for f in sorted(os.listdir(os.path.join(folder, "ig-4x5"))) if f.endswith(".jpg")]
+    imgs = [base + "ig-4x5/" + f for f in sorted(os.listdir(os.path.join(folder, "ig-4x5"))) if f.endswith(".jpg")] if kind == "carousel" else []
 
     story_url = base + ("story-reel.jpg" if kind == "reel" else "story-carousel.jpg")
     # Stories are off: the owner shares each post to their Story by hand (a reshare links to the post; the API cannot).
